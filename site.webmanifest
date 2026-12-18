@@ -1,0 +1,13 @@
+{
+  "name": "NOIRVE",
+  "short_name": "NOIRVE",
+  "description": "Bin-based liquidity for Robinhood Chain stock tokens. In development.",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0b0c10",
+  "theme_color": "#0b0c10",
+  "icons": [
+    {"src": "aset/brand/logo-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "aset/brand/logo-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
