@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NOIRVE App — the DLMM for Robinhood Chain (preview)</title>
+<meta name="claude:search" content="NOIRVE app preview: a browser-only simulator of a DLMM exchange with pools, bin charts, add-liquidity shapes, swap, portfolio, an agent that plans re-placing liquidity, PnL share cards, a contracts page, a community forum and docs. Trading values are simulated sample data. Similar to a decentralized exchange dashboard.">
+<link rel="icon" href="aset/brand/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="aset/brand/favicon-32.png">
+<link rel="apple-touch-icon" href="aset/brand/apple-touch-icon.png">
+<meta name="description" content="Try NOIRVE pools, liquidity shapes, swaps and the agent in a browser-only simulator. Sample values, no wallet, no real tokens.">
+<meta name="theme-color" content="#0b0c10">
+<meta name="robots" content="index,follow">
+<link rel="manifest" href="site.webmanifest">
+<!-- SEO: run set_domain.py https://your-domain once a domain exists; it turns these paths into full https:// links -->
+<link rel="canonical" href="https://noirve.xyz/app.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="NOIRVE">
+<meta property="og:title" content="NOIRVE App — preview simulator">
+<meta property="og:description" content="Try NOIRVE pools, liquidity shapes, swaps and the agent in a browser-only simulator. Sample values, no wallet, no real tokens.">
+<meta property="og:url" content="https://noirve.xyz/app.html">
+<meta property="og:image" content="https://noirve.xyz/aset/brand/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NOIRVE: a black stone N with a gold light seam">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="NOIRVE App — preview simulator">
+<meta name="twitter:description" content="Try NOIRVE pools, liquidity shapes, swaps and the agent in a browser-only simulator. Sample values, no wallet, no real tokens.">
+<meta name="twitter:image" content="https://noirve.xyz/aset/brand/og-image.png">
+<meta name="twitter:image:alt" content="NOIRVE: a black stone N with a gold light seam">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16171c;--dim:#646976;--gold:#9a7a3e;--gold2:#c9a462;--line:rgba(22,23,28,.14);--pan:rgba(255,255,255,.52);--pan2:rgba(255,255,255,.75)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{min-height:100%;background:#b9bfc8;color:var(--ink);font-family:'JetBrains Mono',monospace;font-size:13px}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:0 22px 80px}
+h1,h2,h3,.uf{font-family:'Unbounded',sans-serif;letter-spacing:-.015em}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(201,206,214,.55);border-bottom:1px solid var(--line)}
+header .in{max-width:1180px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:22px}
+.logo{font:900 20px 'Unbounded',sans-serif;letter-spacing:.06em;text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.logo img{width:30px;height:30px;border-radius:50%}
+nav.main{display:flex;gap:4px}
+nav.main a{text-decoration:none;padding:7px 12px;border:1px solid transparent;color:var(--dim);font-size:12px}
+nav.main a.on{border-color:var(--ink);color:var(--ink);background:var(--pan)}
+nav.main a:hover{color:var(--ink)}
+.sp{flex:1}
+.pill{font:600 11px 'JetBrains Mono',monospace;background:var(--pan);color:var(--ink);border:1px solid var(--line);padding:8px 13px;border-radius:999px;text-decoration:none;cursor:pointer;white-space:nowrap}
+.pill.dark{background:var(--ink);color:#eef1f5;border-color:var(--ink)}
+.pill[disabled]{opacity:.55;cursor:not-allowed}
+.banner{margin:18px 0 0;border:1px dashed var(--gold);background:rgba(255,248,232,.6);padding:10px 14px;font-size:11.5px;line-height:1.6;color:#5b4a26}
+.banner b{color:var(--gold)}
+.k{font-size:10.5px;letter-spacing:.14em;color:var(--gold);text-transform:uppercase}
+.panel{position:relative;border:1px solid var(--line);background:var(--pan);backdrop-filter:blur(12px)}
+.panel:before,.panel:after{content:'';position:absolute;width:10px;height:10px;border-color:var(--ink);border-style:solid;pointer-events:none}
+.panel:before{left:-1px;top:-1px;border-width:1px 0 0 1px}.panel:after{right:-1px;bottom:-1px;border-width:0 1px 1px 0}
+.ph{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin:34px 0 18px}
+.ph h1{font-size:clamp(28px,4vw,46px);line-height:1.05}
+.ph p{color:var(--dim);margin-top:10px;line-height:1.7;max-width:560px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.06em;padding:12px 18px;border:1px solid var(--ink);background:var(--ink);color:#eef1f5;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.gold{background:var(--gold);border-color:var(--gold)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.stats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.stat{padding:14px}
+.stat .k{color:var(--dim)}
+.stat b{display:block;font:700 20px 'Unbounded',sans-serif;margin:8px 0 4px}
+.stat small{color:var(--dim);font-size:10.5px}
+.note{font-size:10.5px;color:var(--dim);margin:10px 0 18px;line-height:1.6}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:10px;flex-wrap:wrap}
+.search{flex:1;min-width:220px;display:flex;align-items:center;gap:8px;padding:10px 14px}
+.search input{flex:1;border:0;background:transparent;font:inherit;outline:none}
+.seg{display:flex;border:1px solid var(--line);background:var(--pan)}
+.seg button{border:0;background:transparent;padding:9px 13px;font:600 11px 'JetBrains Mono',monospace;cursor:pointer;color:var(--dim)}
+.seg button.on{background:var(--ink);color:#eef1f5}
+table{width:100%;border-collapse:collapse}
+th{font-size:10px;letter-spacing:.14em;color:var(--dim);text-align:right;padding:13px 16px;font-weight:400;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+tr.row{cursor:pointer;transition:.15s}tr.row:hover{background:var(--pan2)}
+.pair{display:flex;align-items:center;gap:12px}
+.mono{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 8px 'Unbounded',sans-serif;color:#eef1f5;flex:none}
+.dbl{display:flex}.dbl .mono+.mono{margin-left:-9px;box-shadow:0 0 0 2px #dfe2e7}
+.pair b{font:700 13px 'Unbounded',sans-serif;display:block}.pair small,td small{color:var(--dim);font-size:10.5px;display:block;margin-top:3px}
+.tag{display:inline-block;font-size:9px;letter-spacing:.14em;padding:3px 7px;border:1px solid var(--line);color:var(--dim)}
+.tag.g{border-color:var(--gold);color:var(--gold)}
+.pg{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;align-items:start}
+.chart{padding:16px}
+.chart canvas{display:block;width:100%;height:300px}
+.mini{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.mini div{border:1px solid var(--line);padding:10px;background:rgba(255,255,255,.35)}
+.mini .k{color:var(--dim);font-size:9.5px}.mini b{display:block;font:700 15px 'Unbounded',sans-serif;margin:6px 0 3px}.mini small{color:var(--dim);font-size:10px}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;border:0;background:transparent;padding:13px;font:600 11.5px 'JetBrains Mono',monospace;cursor:pointer;color:var(--dim);border-bottom:2px solid transparent}
+.tabs button.on{color:var(--ink);border-bottom-color:var(--ink)}
+.side{padding:0}.side .bd{padding:16px}
+label.l{display:block;font-size:10.5px;letter-spacing:.1em;color:var(--dim);margin:14px 0 7px;text-transform:uppercase}
+.inp{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:rgba(255,255,255,.55);padding:11px 12px}
+.inp input,.inp select{flex:1;border:0;background:transparent;font:600 15px 'JetBrains Mono',monospace;outline:none;min-width:0}
+.inp .u{font-weight:600;font-size:11.5px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.rng{width:100%;accent-color:var(--ink)}
+.kv{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px dashed var(--line);font-size:11.5px}.kv span{color:var(--dim)}
+.small{font-size:10.5px;color:var(--dim);line-height:1.6;margin-top:10px}
+.grid-bs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.grid-bs button{border:1px solid var(--line);background:rgba(255,255,255,.45);padding:9px 4px;cursor:pointer;font:700 13px 'JetBrains Mono',monospace}
+.grid-bs button small{display:block;font-weight:400;font-size:9.5px;color:var(--dim);margin-top:3px}
+.grid-bs button.on{background:var(--ink);color:#eef1f5}.grid-bs button.on small{color:#c9ced6}
+.doc{display:grid;grid-template-columns:200px 1fr;gap:28px}
+.doc aside{position:sticky;top:80px;align-self:start;display:flex;flex-direction:column;gap:2px}
+.doc aside a{text-decoration:none;color:var(--dim);padding:6px 0;font-size:12px}.doc aside a:hover{color:var(--ink)}
+.doc article{padding:28px 30px;line-height:1.8}
+.doc h2{font-size:20px;margin:30px 0 10px}.doc h2:first-child{margin-top:0}
+.doc p{margin-bottom:10px}.doc code{background:rgba(22,23,28,.07);padding:1px 6px}
+.doc table{margin:10px 0 14px}.doc td,.doc th{text-align:left;white-space:normal}
+.empty{padding:50px 20px;text-align:center;color:var(--dim);line-height:1.8}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#eef1f5;padding:12px 18px;font-size:12px;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+footer{position:relative;z-index:1;border-top:1px solid var(--line);padding:22px;text-align:center;font-size:10.5px;color:var(--dim);line-height:1.8}
+.fcats .pill.on{background:var(--ink);color:#eef1f5;border-color:var(--ink)}.fnote{padding:12px 16px;font-size:11.5px;color:var(--dim);line-height:1.6;margin-bottom:14px}.fcats{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}.flist{display:flex;flex-direction:column}.frow{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 18px;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}.frow:last-child{border-bottom:0}.frow:hover{background:rgba(255,255,255,.35)}.frow b{display:block;font:700 14px 'Unbounded',sans-serif;margin:7px 0 4px;overflow-wrap:anywhere}.frow small{color:var(--dim);font-size:10.5px}.fcount{font:700 18px 'Unbounded',sans-serif;text-align:center;min-width:54px}.fcount small{display:block;font:400 9.5px 'JetBrains Mono',monospace;letter-spacing:.1em;color:var(--dim)}.fempty{padding:28px 18px;color:var(--dim);font-size:12px;text-align:center}.fthread{margin-bottom:14px}.fpost{padding:16px 18px;border-bottom:1px solid var(--line)}.fpost:last-child{border-bottom:0}.fpost.first{background:rgba(255,255,255,.3)}.fmeta{font-size:10.5px;color:var(--dim);margin-bottom:8px;display:flex;gap:6px;align-items:center}.fmeta b{color:var(--ink)}.fhide{margin-left:auto;font-size:9.5px;padding:3px 9px}.fbody{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.7}.ftitle{overflow-wrap:anywhere}.fform{padding:18px}.fform textarea{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.55);padding:11px 12px;font:13px/1.6 'JetBrains Mono',monospace;resize:vertical;outline:none;color:var(--ink)}.frow2{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}.frow2 small{color:var(--dim);font-size:10.5px}
+.pg>*,.doc>*,.two>*{min-width:0}html,body{overflow-x:hidden}@media(max-width:900px){header .in{flex-wrap:wrap;gap:8px 12px;padding:10px 14px}header .in nav.main{order:3;flex:1 0 100%;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px}nav.main::-webkit-scrollbar{display:none}nav.main a{flex:0 0 auto}header .in .pill{margin-left:auto}.wrap{padding:0 14px 70px}.doc article{padding:18px 16px;overflow-wrap:anywhere}.doc table{display:block;overflow-x:auto}.doc pre{overflow-x:auto}.ph{flex-wrap:wrap;gap:10px}.ph>div[style*=right]{text-align:left!important}.mini{grid-template-columns:repeat(2,1fr)}.mini>*,.two>*{min-width:0}.inp{padding:10px}.inp input{font-size:14px}}
+@media(max-width:900px){.stats{grid-template-columns:repeat(2,1fr)}.pg,.doc{grid-template-columns:1fr}.doc aside{display:none}nav.main a{padding:7px 7px}.hide-m{display:none}.grid-bs{grid-template-columns:repeat(4,1fr)}td,th{padding:11px 8px}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<header><div class="in">
+<a class="logo" href="index.html"><img src="aset/brand/logo-bulat-128.png" alt="">NOIRVE</a>
+<nav class="main"><a href="#/pools" data-r="pools">Pools</a><a href="#/create" data-r="create">Create</a><a href="#/portfolio" data-r="portfolio">Portfolio</a><a href="#/agent" data-r="agent">Agent</a><a href="#/pnl" data-r="pnl">PnL</a><a href="#/contracts" data-r="contracts">Contracts</a><a href="#/forum" data-r="forum">Forum</a><a href="#/docs" data-r="docs">Docs</a></nav>
+<div class="sp"></div>
+<span class="pill hide-m">$NOIR · CA soon</span>
+<button class="pill dark" id="cw" title="Wallet connection opens when the contracts are live">Connect wallet</button>
+</div></header>
+<div class="wrap">
+<div class="banner"><b>PREVIEW · SIMULATOR.</b> NOIRVE contracts are not deployed yet. Every pool, price, swap and position on this page is simulated in your browser with sample values. No wallet, no real tokens, nothing leaves this page. <span class="devlink">Developer: <a href="#" onclick="setNoirveMode('local');return false">use local test chain</a></span></div>
+<main id="view"></main>
+</div>
+<footer>NOIRVE · the DLMM for Robinhood Chain · preview build<br>Stock tokens are issued by Robinhood, not by NOIRVE. Prices shown are samples, not live market data. Nothing here is financial advice.</footer>
+<div class="toast" id="toast"></div>
+<script src="live.js?v=4"></script>
+<script src="fitur.js?v=6"></script>
+<script src="forum.js?v=2"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)};
+$('#cw').onclick=()=>toast('Wallet connection opens when NOIRVE contracts are live.');
+
+// ---------- background: grey fog + drifting snow
+(()=>{const c=$('#fx'),x=c.getContext('2d');let W,H,P=[];const rs=()=>{W=c.width=innerWidth;H=c.height=innerHeight;P=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,r:.6+Math.random()*1.8,s:.2+Math.random()*.6,o:.3+Math.random()*.6}))};rs();addEventListener('resize',rs);
+const f=t=>{const g=x.createRadialGradient(W*.5,H*.1,50,W*.5,H*.5,Math.max(W,H));g.addColorStop(0,'#dfe3e8');g.addColorStop(1,'#a9b0ba');x.fillStyle=g;x.fillRect(0,0,W,H);
+for(let i=0;i<4;i++){const cx=(t*.008*(i+1)+i*400)%(W+800)-400,cy=H*(.2+i*.2);const q=x.createRadialGradient(cx,cy,10,cx,cy,380);q.addColorStop(0,'rgba(255,255,255,.22)');q.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=q;x.fillRect(cx-400,cy-400,800,800)}
+P.forEach(p=>{p.x+=p.s*1.4;p.y+=p.s*.35;if(p.x>W+5){p.x=-5;p.y=Math.random()*H}if(p.y>H+5)p.y=-5;x.globalAlpha=p.o;x.fillStyle='#fff';x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill()});x.globalAlpha=1;requestAnimationFrame(f)};requestAnimationFrame(f)})();
+
+// ---------- data
+const TOK={ETH:['Ether',1470],USDG:['Global Dollar',1],NOIR:['NOIRVE',.0001],NVDA:['NVIDIA',180],SPCX:['SpaceX',145],USO:['US Oil Fund',78],ANT:['Anthropic',121],GLD:['Gold Trust',341],TSLA:['Tesla',351],QQQ:['Nasdaq-100 ETF',644],CRCL:['Circle',45],SPY:['S&P 500 ETF',710],META:['Meta',690],MRNA:['Moderna',28],HIMS:['Hims & Hers',52],RDDT:['Reddit',210],AAPL:['Apple',340],AMD:['AMD',160],SLV:['Silver Trust',31],GOOGL:['Alphabet',271],SGOV:['0-3M Treasury',100.5],GME:['GameStop',21],LLY:['Eli Lilly',780],NFLX:['Netflix',1200],MSTR:['Strategy',380],PLTR:['Palantir',150],NU:['Nu Holdings',15],AMC:['AMC',3],TSM:['Taiwan Semi',280],RBLX:['Roblox',120],IBM:['IBM',290]};
+const STOCKS=Object.keys(TOK).filter(t=>!['ETH','USDG','NOIR'].includes(t));var QUOTE=window.QUOTE||'USDG';const isStock=t=>!['ETH',QUOTE,'NOIR','USDG'].includes(t);
+const PAL=['#16171c','#2b2f38','#9a7a3e','#4a5361','#1f2a33','#6b5a3a'];
+const col=t=>PAL[[...t].reduce((a,c)=>a+c.charCodeAt(0),0)%PAL.length];
+const mono=t=>`<div class="mono" style="background:${col(t)};font-size:${t.length>3?7:8.5}px">${t.slice(0,4)}</div>`;
+// Liquidity Book presets: bin step (bps) -> base fee %
+const BS={1:.02,2:.03,5:.04,10:.1,15:.15,20:.2,25:.25,50:.4,80:.64,100:.8,125:1.14,200:2.5};
+const ID0=8388608; // 2^23
+const priceOf=(id,bs)=>Math.pow(1+bs/1e4,id-ID0);
+// human price: raw bin price x 10^(decimalsX - decimalsY); P.dm is set for on-chain pools
+const pOf=(P,id)=>priceOf(id,P.bs)*(P.dm||1);
+const idOf=(p,bs)=>ID0+Math.round(Math.log(p)/Math.log(1+bs/1e4));
+const fmt=(n,d)=>{if(!isFinite(n))return '—';const a=Math.abs(n);if(d==null)d=a>=1000?2:a>=1?4:a>=.01?6:8;return n.toLocaleString('en-US',{maximumFractionDigits:d,minimumFractionDigits:a>=1000?2:0})};
+const usd=n=>'$'+(Math.abs(n)>=1e6?(n/1e6).toFixed(2)+'M':Math.abs(n)>=1e3?(n/1e3).toFixed(1)+'K':n.toFixed(2));
+
+// ---------- simulated state (browser only)
+const KEY='noirve-sim-v1';let S;
+function seedPool(x,y,bs){const p0=TOK[x][1]/(y==='ETH'?TOK.ETH[1]:1);const act=idOf(p0,bs);const P={x,y,bs,act,bins:{},vr:0,va:0,tLast:Date.now(),idRef:act,swaps:0,vol:0,fees:0,sim:true};
+const notional=y==='ETH'?40:60000;for(let d=-30;d<=30;d++){const w=Math.exp(-(d*d)/180);const id=act+d,p=priceOf(id,bs);const v=notional*w/30;const b=P.bins[id]={x:0,y:0,S:0,u:0,uf:0};if(d<0)b.y=v;else if(d>0)b.x=v/p;else{b.y=v/2;b.x=v/2/p}b.S=v}return P}
+function load(){try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}if(!S||!S.pools){S={pools:{},pos:[]};const add=(x,y,bs)=>S.pools[`${x}-${y}-${bs}`]=seedPool(x,y,bs);add('ETH','USDG',10);add('NOIR','USDG',125);add('NOIR','ETH',100);STOCKS.forEach(t=>add(t,'USDG',20));add('TSLA','ETH',20);save()}}
+const save=()=>{if(window.LIVE)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+load();
+const pid=P=>`${P.x}-${P.y}-${P.bs}`;
+const binVal=(b,id,P)=>b.x*pOf(P,id)+b.y;
+const tvl=P=>Object.entries(P.bins).reduce((a,[id,b])=>a+binVal(b,+id,P),0);
+const toUsd=(v,P)=>P.y==='ETH'?v*TOK.ETH[1]:v;
+// variable fee (simplified Liquidity Book): decays after 10s, resets after 60s
+function feeNow(P,extra=0){const dt=(Date.now()-P.tLast)/1000;let vr=P.va;if(dt>=60)vr=0;else if(dt>=10)vr=P.va*.5;const va=vr+extra;const base=BS[P.bs]/100;const vf=1.5e-7*Math.pow(va*P.bs,2);return Math.min(.1,base+vf)}
+function swap(P,amt,xToY,dry){const bins=dry?JSON.parse(JSON.stringify(P.bins)):P.bins;let id=P.act,left=amt,out=0,fees=0,crossed=0;const start=P.act;
+for(let guard=0;guard<4000&&left>1e-15;guard++){const b=bins[id];const p=pOf(P,id);const fee=feeNow(P,Math.abs(id-start));
+if(b){const avail=xToY?b.y:b.x;const inEff=left*(1-fee);const want=xToY?inEff*p:inEff/p;
+if(want<=avail){if(xToY){b.y-=want;b.x+=left}else{b.x-=want;b.y+=left}out+=want;const f=left*fee;fees+=xToY?f*p:f;if(!dry&&b.S>0&&b.u>0)b.uf+=(xToY?f*p:f)*.95*b.u/b.S;left=0;break}
+if(avail>0){const need=(xToY?avail/p:avail*p)/(1-fee);if(xToY){b.y=0;b.x+=need}else{b.x=0;b.y+=need}out+=avail;const f=need*fee;fees+=xToY?f*p:f;if(!dry&&b.S>0&&b.u>0)b.uf+=(xToY?f*p:f)*.95*b.u/b.S;left-=need}}
+const nid=xToY?id-1:id+1;const any=Object.keys(bins).some(k=>xToY?+k<id:+k>id);if(!any)break;id=nid;crossed++}
+const res={out,fees,crossed,end:id,left,avg:amt>left?(xToY?out/(amt-left):(amt-left)/out):0};
+if(!dry){P.act=id;const dt=(Date.now()-P.tLast)/1000;P.va=(dt>=60?0:dt>=10?P.va*.5:P.va)+crossed;P.tLast=Date.now();P.swaps++;P.vol+=xToY?(amt-left)*pOf(P,start):amt-left;P.fees+=fees;save()}return res}
+function shapeW(shape,d,r){const u=r?d/r:0;return shape==='spot'?1:shape==='curve'?Math.exp(-u*u*2.5):.15+Math.pow(Math.abs(u),1.5)}
+function plan(P,shape,r,ax,ay){const W={};let wx=0,wy=0;for(let d=-r;d<=r;d++){const w=shapeW(shape,d,r);W[d]=w;if(d>0)wx+=w;else if(d<0)wy+=w;else{wx+=w/2;wy+=w/2}}
+const out=[];for(let d=-r;d<=r;d++){const w=W[d];const id=P.act+d;const dx=d>0?ax*w/wx:d===0?ax*(w/2)/wx:0,dy=d<0?ay*w/wy:d===0?ay*(w/2)/wy:0;out.push({id,dx:dx||0,dy:dy||0})}return out}
+function addLiq(P,shape,r,ax,ay){const pl=plan(P,shape,r,ax,ay);let val=0;pl.forEach(({id,dx,dy})=>{if(dx+dy<=0)return;const b=P.bins[id]||(P.bins[id]={x:0,y:0,S:0,u:0,uf:0});const v=dx*pOf(P,id)+dy;const bv=binVal(b,id,P);const sh=b.S>0&&bv>0?v/bv*b.S:v;b.x+=dx;b.y+=dy;b.S+=sh;b.u+=sh;val+=v});
+S.pos.push({pool:pid(P),shape,lo:P.act-r,hi:P.act+r,t:Date.now(),dep:val});save();return val}
+function userVal(P){let v=0,f=0;for(const [id,b] of Object.entries(P.bins)){if(b.u>0&&b.S>0){v+=binVal(b,+id,P)*b.u/b.S;f+=b.uf||0}}return {v,f}}
+function removeAll(P){for(const b of Object.values(P.bins)){if(b.u>0&&b.S>0){const k=b.u/b.S;b.x*=1-k;b.y*=1-k;b.S-=b.u;b.u=0;b.uf=0}}S.pos=S.pos.filter(p=>p.pool!==pid(P));save()}
+
+// ---------- router
+const V=$('#view');
+function route(){const h=location.hash.replace(/^#\/?/,'')||'pools';const [r,a]=h.split('/');$$('nav.main a').forEach(e=>e.classList.toggle('on',e.dataset.r===(r==='pool'?'pools':r)));clearTimeout(route._raf);
+({pools:vPools,create:vCreate,portfolio:vPortfolio,docs:vDocs,agent:vAgent,pnl:vPnl,contracts:vContracts,forum:()=>vForum(a),pool:()=>vPool(decodeURIComponent(a||''))}[r]||vPools)();scrollTo(0,0)}
+addEventListener('hashchange',route);
+
+// ---------- POOLS
+function vPools(){const ps=Object.values(S.pools);const T=ps.reduce((a,P)=>a+toUsd(tvl(P),P),0),VO=ps.reduce((a,P)=>a+toUsd(P.vol,P),0),FE=ps.reduce((a,P)=>a+toUsd(P.fees,P),0),SW=ps.reduce((a,P)=>a+P.swaps,0);
+V.innerHTML=`<div class="ph"><div><div class="k">// NOIRVE POOLS · SIMULATED</div><h1>Pools</h1><p>Every NOIRVE pool, bin by bin. Open one to see its liquidity, add your own shape or try a swap. Everything here is simulated in your browser.</p></div><a class="btn" href="#/create">Create a pool →</a></div>
+<div class="stats">${[['Pools',ps.length,'simulated pools'],['Sim liquidity',usd(T),'sample seed liquidity'],['Sim volume',usd(VO),'your test swaps'],['Sim fees',usd(FE),'95% to LPs, 5% protocol'],['Sim swaps',SW,'in this browser'],['Your positions',S.pos.length,'simulated']].map(([k,b,s])=>`<div class="panel stat"><div class="k">${k}</div><b>${b}</b><small>${s}</small></div>`).join('')}</div>
+<div class="note">Not on-chain data. Live pools, volumes and fees will appear here when the NOIRVE contracts are deployed on Robinhood Chain. <a href="#" id="reset">Reset the simulator</a></div>
+<div class="bar"><div class="panel search">⌕<input id="q" placeholder="Search a token or ticker"></div><div class="seg" id="flt"><button class="on" data-f="all">All</button><button data-f="stock">Stocks</button><button data-f="ETH">ETH</button><button data-f="${QUOTE}">${QUOTE}</button></div></div>
+<div class="panel"><table><thead><tr><th>POOL</th><th>SAMPLE PRICE</th><th class="hide-m">SIM LIQUIDITY</th><th>FEE NOW</th><th class="hide-m">BIN STEP</th><th></th></tr></thead><tbody id="tb"></tbody></table></div>`;
+let f='all';const draw=()=>{const q=$('#q').value.trim().toUpperCase();$('#tb').innerHTML=ps.filter(P=>(f==='all'||(f==='stock'?isStock(P.x):P.y===f||P.x===f))&&(!q||P.x.includes(q)||TOK[P.x][0].toUpperCase().includes(q))).map(P=>{const pr=pOf(P,P.act);
+return `<tr class="row" data-id="${pid(P)}"><td><div class="pair"><div class="dbl">${mono(P.x)}${mono(P.y)}</div><div><b>${P.x} / ${P.y}</b><small>${TOK[P.x][0]}</small></div></div></td><td>${fmt(pr)}<small>${P.y} per ${P.x}</small></td><td class="hide-m">${usd(toUsd(tvl(P),P))}</td><td>${(feeNow(P)*100).toFixed(2)}%<small>base ${BS[P.bs]}%</small></td><td class="hide-m">${P.bs}</td><td><span class="tag g">OPEN</span></td></tr>`}).join('')||`<tr><td colspan="6" class="empty">No pool matches.</td></tr>`;
+$$('tr.row').forEach(r=>r.onclick=()=>location.hash='#/pool/'+r.dataset.id)};
+$('#q').oninput=draw;$$('#flt button').forEach(b=>b.onclick=()=>{f=b.dataset.f;$$('#flt button').forEach(x=>x.classList.toggle('on',x===b));draw()});draw();
+$('#reset').onclick=e=>{e.preventDefault();localStorage.removeItem(KEY);S=null;load();vPools();toast('Simulator reset.')}}
+
+// ---------- POOL PAGE
+function vPool(id){const P=S.pools[id];if(!P){V.innerHTML=`<div class="empty">Pool not found. <a href="#/pools">All pools</a></div>`;return}
+let tab=vPool._tab||'add',shape='spot',r=10,dir=true;
+V.innerHTML=`<div style="margin:26px 0 8px"><a href="#/pools" style="text-decoration:none;color:var(--dim)">← All pools</a></div>
+<div class="ph" style="margin-top:6px"><div class="pair"><div class="dbl">${mono(P.x)}${mono(P.y)}</div><div><h1 style="font-size:32px">${P.x} / ${P.y}</h1><div style="margin-top:8px;display:flex;gap:6px"><span class="tag g">BIN STEP ${P.bs}</span><span class="tag">BASE FEE ${BS[P.bs]}%</span><span class="tag">SIMULATED</span></div></div></div><div style="text-align:right"><div class="uf" style="font-size:28px;font-weight:700" id="pp"></div><small style="color:var(--dim)">${P.y} per ${P.x} · sample</small></div></div>
+<div class="pg"><div class="panel chart"><div style="display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.1em;color:var(--dim)"><span>LIQUIDITY BY BIN</span><span><span style="color:var(--gold)">■</span> ${P.y} &nbsp; ■ ${P.x} &nbsp; □ ACTIVE</span></div><canvas id="cv"></canvas>
+<div class="mini"><div><div class="k">LIQUIDITY</div><b id="mL"></b><small id="mL2"></small></div><div><div class="k">FEE NOW</div><b id="mF"></b><small>base ${BS[P.bs]}%, 5% to protocol</small></div><div><div class="k">BIN STEP</div><b>${(P.bs/100).toFixed(2)}%</b><small>${P.bs} bps per bin</small></div><div><div class="k">ACTIVE BIN</div><b id="mA"></b><small>id = 2²³ + n</small></div></div></div>
+<div class="panel side"><div class="tabs"><button data-t="add">Add liquidity</button><button data-t="swap">Swap</button><button data-t="pos">Your position</button></div><div class="bd" id="sb"></div></div></div>`;
+const cv=$('#cv'),cx=cv.getContext('2d');
+function chart(){const pr=Math.min(devicePixelRatio,2),W=cv.clientWidth,H=cv.clientHeight;if(cv.width!==W*pr){cv.width=W*pr;cv.height=H*pr}cx.setTransform(pr,0,0,pr,0,0);cx.clearRect(0,0,W,H);
+const ids=Object.keys(P.bins).map(Number).filter(i=>binVal(P.bins[i],i,P)>1e-12);const lo=Math.min(P.act-35,...ids.filter(i=>i>P.act-60)),hi=Math.max(P.act+35,...ids.filter(i=>i<P.act+60));const n=hi-lo+1,bw=(W-8)/n,B=H-26;
+let mx=0;for(let i=lo;i<=hi;i++){const b=P.bins[i];if(b)mx=Math.max(mx,binVal(b,i,P))}mx=mx||1;
+const prev=tab==='add'?{lo:P.act-r,hi:P.act+r}:null;
+if(prev){cx.fillStyle='rgba(154,122,62,.09)';cx.fillRect(4+(prev.lo-lo)*bw,0,(prev.hi-prev.lo+1)*bw,B)}
+for(let i=lo;i<=hi;i++){const b=P.bins[i];if(!b)continue;const v=binVal(b,i,P),h=v/mx*(B-14),x=4+(i-lo)*bw;const yv=b.y/v||0;
+const hy=h*yv,hx=h-hy;cx.fillStyle=i===P.act?'#ffffff':'#c9a462';cx.fillRect(x+bw*.12,B-hy,bw*.76,hy);cx.fillStyle=i===P.act?'#ffffff':'#2b2f38';cx.fillRect(x+bw*.12,B-hy-hx,bw*.76,hx);
+if(i===P.act){cx.strokeStyle='#16171c';cx.strokeRect(x+bw*.12,B-h,bw*.76,h)}
+if(b.u>0){cx.fillStyle='#9a7a3e';cx.fillRect(x+bw*.12,B+3,bw*.76,3)}}
+const ax=4+(P.act-lo+.5)*bw;cx.setLineDash([3,3]);cx.strokeStyle='#16171c';cx.beginPath();cx.moveTo(ax,0);cx.lineTo(ax,B);cx.stroke();cx.setLineDash([]);
+cx.fillStyle='#646976';cx.font="10px 'JetBrains Mono'";cx.textAlign='left';cx.fillText(fmt(pOf(P,lo)),4,H-6);cx.textAlign='right';cx.fillText(fmt(pOf(P,hi)),W-4,H-6);cx.textAlign='center';cx.fillStyle='#16171c';cx.fillText(fmt(pOf(P,P.act))+' now',ax,H-6)}
+function stats(){const pr=pOf(P,P.act);$('#pp').textContent=fmt(pr);$('#mL').textContent=usd(toUsd(tvl(P),P));$('#mL2').textContent='sample seed + your adds';$('#mF').textContent=(feeNow(P)*100).toFixed(2)+'%';$('#mA').textContent=P.act;chart()}
+function side(){$$('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===tab));const sb=$('#sb');
+if(tab==='add'){sb.innerHTML=`<label class="l">Shape</label><div class="seg" id="shp" style="display:grid;grid-template-columns:repeat(3,1fr)"><button data-s="spot">Spot</button><button data-s="curve">Curve</button><button data-s="bidask">Bid-Ask</button></div>
+<label class="l">Range · <span id="rn"></span></label><input type="range" class="rng" id="rg" min="1" max="50" value="${r}"><div class="two" style="margin-top:8px"><div class="inp"><small class="u">MIN</small><input id="mn" readonly></div><div class="inp"><small class="u">MAX</small><input id="mxp" readonly></div></div>
+<label class="l">${P.x} amount <small>(goes to bins above the price)</small></label><div class="inp"><input id="ax" type="number" min="0" step="any" placeholder="0.0"><span class="u">${P.x}</span></div>
+<label class="l">${P.y} amount <small>(goes to bins below the price)</small></label><div class="inp"><input id="ay" type="number" min="0" step="any" placeholder="0.0"><span class="u">${P.y}</span></div>
+<div style="margin-top:12px" id="pv"></div><button class="btn" id="go" style="width:100%;margin-top:14px">Add liquidity (simulated)</button><p class="small">On mainnet this is one transaction with a confirm step. If the price moves more than a few bins before it lands, the deposit is refused.</p>${riskBox(false)}`;
+const upd=()=>{$$('#shp button').forEach(b=>b.classList.toggle('on',b.dataset.s===shape));$('#rn').textContent=(2*r+1)+' bins';$('#mn').value=fmt(pOf(P,P.act-r));$('#mxp').value=fmt(pOf(P,P.act+r));const ax=+$('#ax').value||0,ay=+$('#ay').value||0;const v=ax*pOf(P,P.act)+ay;$('#pv').innerHTML=`<div class="kv"><span>Deposit value</span><b>${fmt(v)} ${P.y}</b></div><div class="kv"><span>Shape · bins</span><b>${shape.toUpperCase()} · ${2*r+1}</b></div>`;chart()};
+$$('#shp button').forEach(b=>b.onclick=()=>{shape=b.dataset.s;upd()});$('#rg').oninput=e=>{r=+e.target.value;upd()};$('#ax').oninput=$('#ay').oninput=upd;
+$('#go').onclick=()=>{const ax=+$('#ax').value||0,ay=+$('#ay').value||0;if(ax<=0&&ay<=0)return toast('Enter an amount first.');if(window.LIVE)return LIVE.add(P,shape,r,ax,ay);const v=addLiq(P,shape,r,ax,ay);toast(`Simulated: added ${fmt(v)} ${P.y} as ${shape}.`);$('#ax').value=$('#ay').value='';stats();upd()};upd()}
+if(tab==='swap'){sb.innerHTML=`<label class="l">You pay</label><div class="inp"><input id="si" type="number" min="0" step="any" placeholder="0.0"><span class="u" id="su"></span></div>
+<div style="text-align:center;margin:10px 0"><button class="pill" id="flip">⇅ flip</button></div><label class="l">You receive (estimate)</label><div class="inp"><input id="so" readonly placeholder="0.0"><span class="u" id="sv"></span></div><div id="sq" style="margin-top:12px"></div>
+<button class="btn" id="sgo" style="width:100%;margin-top:14px">Swap (simulated)</button><p class="small">Inside one bin the price does not move, so small swaps have zero slippage. Larger swaps step through bins and pay a variable fee that rises with how many bins they cross.</p>`;
+const upd=()=>{$('#su').textContent=dir?P.x:P.y;$('#sv').textContent=dir?P.y:P.x;const a=+$('#si').value||0;if(a<=0){$('#so').value='';$('#sq').innerHTML='';return}const q=swap(P,a,dir,true);const p0=pOf(P,P.act),p1=pOf(P,q.end);
+$('#so').value=fmt(q.out);$('#sq').innerHTML=`<div class="kv"><span>Average price</span><b>${fmt(q.avg)} ${P.y}/${P.x}</b></div><div class="kv"><span>Bins crossed</span><b>${q.crossed}</b></div><div class="kv"><span>Price impact</span><b>${(Math.abs(p1/p0-1)*100).toFixed(3)}%</b></div><div class="kv"><span>Fee</span><b>${fmt(q.fees)} ${P.y} · ${(feeNow(P,q.crossed)*100).toFixed(2)}% at the end</b></div>${q.left>1e-12?`<div class="small" style="color:#a04a2a">Not enough liquidity for the full amount.</div>`:''}`};
+$('#si').oninput=upd;$('#flip').onclick=()=>{dir=!dir;upd()};$('#sgo').onclick=()=>{const a=+$('#si').value||0;if(a<=0)return toast('Enter an amount first.');if(window.LIVE)return LIVE.swap(P,a,dir);const q=swap(P,a,dir,false);toast(`Simulated swap: received ${fmt(q.out)} ${dir?P.y:P.x}, crossed ${q.crossed} bins.`);$('#si').value='';upd();stats()};upd()}
+if(tab==='pos'){const {v,f}=userVal(P);const mine=S.pos.filter(p=>p.pool===pid(P));const inR=mine.some(p=>P.act>=p.lo&&P.act<=p.hi);
+sb.innerHTML=mine.length?`<div class="kv"><span>Value now</span><b>${fmt(v)} ${P.y}</b></div><div class="kv"><span>Fees earned (sim)</span><b>${fmt(f)} ${P.y}</b></div><div class="kv"><span>Status</span><b style="color:${inR?'#3d6b3d':'#a04a2a'}">${inR?'In range, earning':'Out of range'}</b></div>
+${mine.map(p=>`<div class="kv"><span>${p.shape.toUpperCase()} · ${fmt(pOf(P,p.lo))} – ${fmt(pOf(P,p.hi))}</span><b>${fmt(p.dep)} ${P.y}</b></div>`).join('')}<button class="btn ghost" id="rm" style="width:100%;margin-top:14px">Remove all (simulated)</button>`:`<div class="empty">No simulated position in this pool yet.<br>Use <b>Add liquidity</b> to try one.</div>`;
+const rm=$('#rm');if(rm)rm.onclick=()=>{if(window.LIVE)return LIVE.remove(P);removeAll(P);toast('Simulated position removed.');stats();side()}}}
+$$('.tabs button').forEach(b=>b.onclick=()=>{vPool._tab=tab=b.dataset.t;side();chart()});side();stats();
+const loop=()=>{if(!document.body.contains(cv))return;$('#mF').textContent=(feeNow(P)*100).toFixed(2)+'%';route._raf=setTimeout(loop,1000)};loop()}
+
+// ---------- CREATE
+function vCreate(){let bs=20,q=QUOTE;
+V.innerHTML=`<div class="ph"><div><div class="k">// OPEN A POOL · SIMULATED</div><h1>Create a pool</h1><p>Anyone will be able to open a pool for any Robinhood Chain token: one pool per token, quote asset and bin step. Creating a pool adds no liquidity; you add the first liquidity from its page.</p></div></div>
+<div class="pg"><div class="panel" style="padding:18px"><label class="l" style="margin-top:0">Token</label><div class="inp"><select id="tk">${Object.keys(TOK).filter(t=>t!==QUOTE&&(!window.LIVE||!LIVE.ready||!window.LIVE_SYMS||LIVE_SYMS.has(t))).map(t=>`<option value="${t}">${t} · ${TOK[t][0]}</option>`).join('')}</select></div>
+<label class="l">Priced in</label><div class="seg" id="qt" style="display:grid;grid-template-columns:1fr 1fr"><button data-q="${QUOTE}" class="on">${QUOTE}</button><button data-q="ETH">ETH</button></div>
+<label class="l">Bin step · the price gap between neighbouring bins</label><div class="grid-bs">${Object.entries(BS).map(([b,f])=>`<button data-b="${b}">${b}<small>fee ${f}%</small></button>`).join('')}</div>
+<label class="l">Starting price</label><div class="inp"><input id="sp" type="number" min="0" step="any" placeholder="0.0"><span class="u" id="spu">${QUOTE}</span></div><p class="small">The pool opens at the bin nearest this price.</p>
+<button class="btn" id="cr" style="width:100%;margin-top:16px">Create pool (simulated)</button></div>
+<div class="panel" style="padding:18px"><div class="k" style="color:var(--ink)">YOUR POOL</div><div id="sum" style="margin-top:10px"></div><p class="small">Tight bin steps suit steady pairs and earn on small moves; wide ones suit fast movers. Stock tokens usually sit well at 5 to 25 bps.</p><p class="small">At launch, the page will compare your opening price with the same pair elsewhere on Robinhood Chain and warn you about large gaps.</p></div></div>`;
+const upd=()=>{$$('.grid-bs button').forEach(b=>b.classList.toggle('on',+b.dataset.b===bs));$$('#qt button').forEach(b=>b.classList.toggle('on',b.dataset.q===q));$('#spu').textContent=q;const t=$('#tk').value,p=+$('#sp').value;const id=p>0?idOf(p,bs):null;
+$('#sum').innerHTML=[['Pair',`${t} / ${q}`],['Bin step',`${bs} (${(bs/100).toFixed(2)}% per bin)`],['Base fee',`${BS[bs]}% plus a variable part`],['Opening bin',id??'—'],['Opening price',id?fmt(priceOf(id,bs)):'—'],['Next bins',id?[1,2,3].map(k=>fmt(priceOf(id+k,bs))).join(' · '):'—'],['Exists already',S.pools[`${t}-${q}-${bs}`]?'Yes, open it instead':'No']].map(([k,v])=>`<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')};
+$$('.grid-bs button').forEach(b=>b.onclick=()=>{bs=+b.dataset.b;upd()});$$('#qt button').forEach(b=>b.onclick=()=>{q=b.dataset.q;upd()});$('#tk').onchange=$('#sp').oninput=upd;
+$('#cr').onclick=()=>{const t=$('#tk').value,p=+$('#sp').value;if(t===q)return toast('Pick two different tokens.');if(!(p>0))return toast('Enter a starting price.');const k=`${t}-${q}-${bs}`;if(S.pools[k]){location.hash='#/pool/'+k;return}if(window.LIVE)return LIVE.create(t,q,bs,p);
+const P={x:t,y:q,bs,act:idOf(p,bs),bins:{},vr:0,va:0,tLast:Date.now(),idRef:0,swaps:0,vol:0,fees:0,sim:true};S.pools[k]=P;save();toast('Simulated pool created. Add the first liquidity.');location.hash='#/pool/'+k};upd()}
+
+// ---------- PORTFOLIO
+function vPortfolio(){const groups={};S.pos.forEach(p=>(groups[p.pool]=groups[p.pool]||[]).push(p));const rows=Object.keys(groups).map(k=>{const P=S.pools[k];if(!P)return '';const {v,f}=userVal(P);const inR=groups[k].some(p=>P.act>=p.lo&&P.act<=p.hi);
+return `<tr class="row" data-id="${k}"><td><div class="pair"><div class="dbl">${mono(P.x)}${mono(P.y)}</div><div><b>${P.x} / ${P.y}</b><small>${groups[k].length} position(s)</small></div></div></td><td>${fmt(v)}<small>${P.y}</small></td><td>${fmt(f)}<small>${P.y}</small></td><td><span class="tag ${inR?'g':''}">${inR?'IN RANGE':'OUT OF RANGE'}</span></td></tr>`}).join('');
+V.innerHTML=`<div class="ph"><div><div class="k">// YOUR POSITIONS · SIMULATED</div><h1>Portfolio</h1><p>Your liquidity across NOIRVE pools. At launch this reads your wallet's real positions; for now it shows the positions you simulated in this browser.</p></div><button class="btn ghost" onclick="toast('Wallet connection opens when NOIRVE contracts are live.')">Connect wallet</button></div>
+<div class="panel">${rows?`<table><thead><tr><th>POOL</th><th>VALUE NOW</th><th>FEES EARNED</th><th>STATUS</th></tr></thead><tbody>${rows}</tbody></table>`:`<div class="empty">No simulated positions yet.<br><a href="#/pools">Open a pool</a> and add liquidity in a shape to try it.</div>`}</div>
+${rows?`<div style="display:flex;gap:8px;margin-top:12px"><a class="btn ghost" href="#/pnl">Make a PnL card</a><a class="btn ghost" href="#/agent">Let the agent watch these</a></div>`:''}${riskBox(false)}`;
+$$('tr.row').forEach(r=>r.onclick=()=>location.hash='#/pool/'+r.dataset.id)}
+
+// ---------- DOCS
+function vDocs(){const sec=[['start','Getting started'],['how','How NOIRVE works'],['bins','Bins and prices'],['shapes','Liquidity shapes'],['fees','Fees'],['swap','Swapping'],['pos','Positions'],['withdraw','Withdrawing'],['create','Creating a pool'],['stocks','Stock tokens'],['net','Network and contracts'],['agent','Agent'],['bot','Telegram bot'],['mcp','MCP for developers'],['token','$NOIR token'],['safety','Staying safe'],['risks','Risks'],['terms','Glossary'],['faq','FAQ']];
+V.innerHTML=`<div class="ph"><div><div class="k">// DOCS</div><h1>Docs</h1></div></div><div class="doc"><aside>${sec.map(([i,t])=>`<a href="#" data-j="${i}">${t}</a>`).join('')}</aside><article class="panel">
+<h2 id="start">Getting started</h2><p class="small" style="margin-bottom:12px">NOIRVE is in development. The steps below describe the planned flow; today every step runs in this browser simulator with sample values.</p><table><tr><th>1</th><td><b>Get a wallet</b> that supports Robinhood Chain and add the network (chain id 4663). Keep a little ETH for gas.</td></tr><tr><th>2</th><td><b>Pick a pool</b> on <a href="#/pools">Pools</a>: a stock token paired with USDG or ETH, at a bin step that suits how much it moves.</td></tr><tr><th>3</th><td><b>Choose a shape and a range</b>: Spot, Curve or Bid-Ask, and how many bins either side of the price.</td></tr><tr><th>4</th><td><b>Approve and add.</b> Your wallet shows each transaction; check the contract address against the <a href="#/contracts">Contracts</a> page before you sign.</td></tr><tr><th>5</th><td><b>Watch it</b> on <a href="#/portfolio">Portfolio</a>, with the <a href="#/agent">Agent</a> or the Telegram bot, and move it when the price leaves your range.</td></tr></table><h2 id="how">How NOIRVE works</h2><p>NOIRVE is a dynamic liquidity market maker (DLMM) planned for Robinhood Chain. Each pool divides its price range into small steps called bins. Liquidity providers choose which bins their tokens sit in, and every swap pays a fee that grows when the market gets busy.</p>
+<h2 id="bins">Bins and prices</h2><p>A pool pairs a base token <b>X</b> with a quote token <b>Y</b> (USDG or ETH). Its prices form a ladder: each bin is one <i>bin step</i> above the one below. At bin step 20, neighbouring bins are 0.20% apart.</p><p>The price of bin <code>id</code> is <code>(1 + binStep / 10,000) ^ (id − 2^23)</code>, adjusted for the tokens' decimals. One bin is active: it holds both tokens and sets the pool's price. Bins under it hold only Y, bins over it hold only X.</p><p>A swap fills at the active bin's single price until that bin runs out, then moves to the next bin. Within one bin there is no slippage.</p>
+<h2 id="shapes">Liquidity shapes</h2><table><tr><th>Shape</th><th>How it spreads</th><th>Good for</th></tr><tr><td>Spot</td><td>Equal in every bin of your range</td><td>Most pairs; steady fees wherever the price goes</td></tr><tr><td>Curve</td><td>Heaviest at the price, thinning towards the edges</td><td>Calm pairs; the most fees while price stays close</td></tr><tr><td>Bid-Ask</td><td>Heaviest at the edges, lightest at the price</td><td>Volatile pairs; catching big moves either way</td></tr></table><p>X goes into the bins above the price, Y into the bins below, and the active bin takes both, all in one transaction.</p>
+<h2 id="fees">Fees</h2><p>Each swap pays a <b>base fee</b> set by the bin step, plus a <b>variable fee</b> that rises when swaps cross many bins in a short time and fades back as things calm down. That pays providers more exactly when holding liquidity is riskier. The planned split is 95% to the liquidity in the bins a swap crosses and 5% to the protocol, with the total fee capped at 10%.</p><table><tr><th>Bin step (bps)</th>${Object.keys(BS).map(b=>`<td>${b}</td>`).join('')}</tr><tr><th>Base fee</th>${Object.values(BS).map(f=>`<td>${f}%</td>`).join('')}</tr></table>
+<h2 id="swap">Swapping</h2><p>A swap takes tokens out of the active bin at that bin's price. If the bin runs out, the swap moves to the next bin and continues at its price, one step at a time. So a small swap has no price impact at all, and a large one moves the price by whole bins.</p><p>Before you sign, the quote shows the amount out, the fee and how many bins the swap crosses. A live swap also carries a minimum amount out: if the price moves against you before it lands, it fails instead of filling worse. Every swap goes through the Router; it never needs you to send tokens to anyone first.</p><h2 id="pos">Positions</h2><p>Your liquidity is a set of shares in each bin you deposited into. Fees build up inside those bins and come out when you withdraw. While the price is inside your range you earn; when it leaves, your position is entirely one token and earns nothing until the price returns or you move it.</p>
+<h2 id="withdraw">Withdrawing</h2><p>Removing liquidity burns your shares in each bin and returns what those bins hold now, with the fees they earned. You get back whatever mix of the two tokens the bins hold at that moment: if the price has moved through your range, that can be all one token. You can remove part or all of a position, any time; there is no lock and no withdrawal fee from NOIRVE beyond gas.</p><h2 id="create">Creating a pool</h2><p>Anyone will be able to open a pool: pick a token, a quote asset (USDG or ETH), a bin step and a starting price. There is one pool per token, quote asset and bin step, and creating it adds no liquidity. Choose the opening price carefully: if it is far from the market, the first traders take that gap.</p>
+<h2 id="stocks">Stock tokens</h2><p>Robinhood Chain carries tokenized shares and ETFs issued by Robinhood. NOIRVE does not issue, back or redeem them; it only offers pools to trade and provide liquidity for them. Their markets can pause or gap when the underlying exchange is closed.</p>
+<h2 id="net">Network and contracts</h2><table><tr><th>Network</th><td>Robinhood Chain, chain id 4663</td></tr><tr><th>Gas</th><td>ETH</td></tr><tr><th>Quote assets</th><td>USDG and ETH (held as WETH)</td></tr><tr><th>Contracts</th><td>Not deployed yet. Planned: a fork of Liquidity Book v2.2 by LFJ (MIT licence) with NOIRVE's protocol share and bin-step presets. Addresses will be published on the <a href="#/contracts">Contracts</a> page and on X before launch. Always check an address before approving anything.</td></tr></table>
+<h2 id="agent">Agent</h2><p>The <a href="#/agent">Agent</a> page turns four rules (which pools, how much, how wide, how often) into a plan: hold, place, or remove and place again around the new price. It never signs: in a live mode your wallet asks you to approve every step. The same planner is in the NOIRVE MCP server (<code>plan_position</code> and <code>plan_rebalance</code> return unsigned transactions) and behind the Telegram bot's <code>/agent</code> alerts.</p>
+<h2 id="bot">Telegram bot</h2><p>The NOIRVE bot reads public chain data and sends messages. It never holds a key, never moves funds and never asks for a seed phrase. A swap from the bot is a link that opens in your own wallet, where you sign it yourself.</p><table><tr><th>/pools</th><td>All pools</td></tr><tr><th>/price NOIR</th><td>Price of a token in its pools</td></tr><tr><th>/pool NOIR USDG</th><td>One pool's details</td></tr><tr><th>/quote 100 USDG NOIR</th><td>Estimate a swap</td></tr><tr><th>/swap 100 USDG NOIR</th><td>A quote plus a link to sign in your wallet</td></tr><tr><th>/position 0x…</th><td>A wallet's positions (public data)</td></tr><tr><th>/alert NOIR above 0.0002</th><td>A price alert; <code>/alerts</code> lists them, <code>/unalert 1</code> removes one</td></tr><tr><th>/agent 0x…</th><td>A message when a position leaves its range; add <code>trigger 3</code> to wait until it is more than 3 bins out. <code>/agent status</code>, <code>/agent off</code></td></tr></table><p class="small">The bot goes live with the contracts. Its handle will be announced on NOIRVE's X.</p><h2 id="mcp">MCP for developers</h2><p>The NOIRVE MCP server lets an AI assistant or your own script read pools and plan positions. Every tool is read-only; the planners return <b>unsigned</b> transactions for the owner's wallet to sign.</p><table><tr><th>noirve_info</th><td>Network, chain id, contract addresses and tokens</td></tr><tr><th>list_pools</th><td>Every pool: tokens, bin step, active bin, price, reserves, fee now</td></tr><tr><th>get_pool</th><td>One pool with the liquidity in the bins around the active bin</td></tr><tr><th>quote_swap</th><td>Amount out, fee and any unfilled amount</td></tr><tr><th>get_position</th><td>A wallet's bins in a pool, its range, and whether it is in range</td></tr><tr><th>plan_position</th><td>Unsigned approve and add for a shape around the price</td></tr><tr><th>plan_rebalance</th><td>Hold, place or replace under your Agent rules, as unsigned transactions in order</td></tr></table><h2 id="token">$NOIR token</h2><p>$NOIR is NOIRVE's planned token. It is <b>not deployed</b>: there is no contract, no sale and no airdrop yet. When it launches, its contract address will appear on NOIRVE's X first and then on the <a href="#/contracts">Contracts</a> page. A $NOIR address you see anywhere else, earlier, is not NOIRVE's.</p><p>Using NOIRVE pools does not need $NOIR. Holding it is not a share in NOIRVE, its fees or its revenue.</p><h2 id="safety">Staying safe</h2><p><b>Nobody from NOIRVE will ever DM you first</b>, ask for your seed phrase or private key, or ask you to send tokens to "verify" or "unlock" anything.</p><p><b>Check every address.</b> Before approving, compare the contract in your wallet with the <a href="#/contracts">Contracts</a> page. Approve only the amount you are about to use.</p><p><b>Verification and audit.</b> The pool maths, fees and swap steps are being checked against a reference model, and NOIRVE's changes to Liquidity Book will get an independent audit before mainnet. The results will be linked here.</p><h2 id="risks">Risks</h2><p><b>Smart contracts.</b> Code can have bugs. NOIRVE's own changes will need an independent audit before real funds are used.</p><p><b>Price moves.</b> Liquidity in a range can end up fully in the token that fell, and earns nothing out of range.</p><p><b>Stock tokens.</b> Their prices follow traditional markets, which close and can gap.</p><p><b>This preview.</b> Everything in this app is a simulation with sample values. It is not financial advice and not an offer of any token.</p><h2 id="terms">Glossary</h2><table><tr><th>Bin</th><td>One price step of a pool. All liquidity in a bin trades at one price.</td></tr><tr><th>Bin step</th><td>The gap between neighbouring bins, in basis points (20 = 0.20%).</td></tr><tr><th>Active bin</th><td>The bin at the current price; the only one holding both tokens.</td></tr><tr><th>Range</th><td>The bins your liquidity sits in. You earn while the price is inside it.</td></tr><tr><th>Shape</th><td>How your liquidity is spread over the range: Spot, Curve or Bid-Ask.</td></tr><tr><th>Variable fee</th><td>The part of the fee that rises when the price moves fast.</td></tr><tr><th>DLMM</th><td>Dynamic liquidity market maker: bin-based pools with fees that follow the market.</td></tr><tr><th>Unsigned transaction</th><td>A prepared transaction that does nothing until you sign it in your own wallet.</td></tr></table><h2 id="faq">FAQ</h2><p><b>Is NOIRVE live?</b><br>No. The contracts are built and tested but not deployed or audited. This app is a simulator.</p><p><b>What will it cost?</b><br>Swaps pay the pool fee (base plus variable). Adding and removing liquidity costs only gas. 95% of fees go to liquidity providers, 5% to the protocol.</p><p><b>Can NOIRVE take my funds?</b><br>Only you can withdraw your liquidity: the pool contracts give nobody else a way to take it. The bot and the agent never hold keys. The factory owner can change a pool's fees within the 10% cap and could, in principle, add hooks; NOIRVE plans a multisig owner behind a timelock and no hooks at all.</p><p><b>Why stock tokens?</b><br>Robinhood Chain brings tokenized shares on-chain. Bins give them tight, predictable prices, and fees that rise when they move.</p><p><b>Where do I get updates?</b><br>NOIRVE's X. Anything not linked from there or from this site is not us.</p>
+</article></div>`;$$('.doc aside a').forEach(a=>a.onclick=e=>{e.preventDefault();document.getElementById(a.dataset.j).scrollIntoView({behavior:'smooth',block:'start'})})}
+window.NOIRVE_BOOT?NOIRVE_BOOT():route();
+</script>
+</body>
+</html>
