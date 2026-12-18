@@ -279,7 +279,14 @@ ${isLive() ? `<label class="l" style="margin-top:0">1 · Wallet <small>(reading 
   const draw = async () => {
     $$('.arts button').forEach(b => b.classList.toggle('on', b.dataset.a === art));
     const c = $('#pc'); if (!sel || !S.pools[sel]) { c.getContext('2d').clearRect(0, 0, c.width, c.height); last = null; return }
-    try { last = await pnlData(S.pools[sel], owner); drawCard(c, last, art) } catch (e) { console.warn(e); toast('Could not read the history: ' + (e.message || e).toString().slice(0, 90)) }
+    const busy = c.getContext('2d'); c.width = 1200; c.height = 675; busy.fillStyle = '#16171c'; busy.fillRect(0, 0, 1200, 675);
+    busy.fillStyle = '#8a909c'; busy.font = "500 26px 'JetBrains Mono', monospace"; busy.textAlign = 'center'; busy.fillText('Reading the position history from the chain…', 600, 345); busy.textAlign = 'left';
+    const mine = sel;
+    try {
+      const d = await Promise.race([pnlData(S.pools[sel], owner), new Promise((_, no) => setTimeout(() => no(new Error('the RPC took too long, try again')), 45000))]);
+      if (mine !== sel) return; // the user picked another position meanwhile
+      last = d; drawCard(c, last, art);
+    } catch (e) { console.warn(e); last = null; busy.fillStyle = '#16171c'; busy.fillRect(0, 0, 1200, 675); busy.fillStyle = '#f0a08a'; busy.textAlign = 'center'; busy.fillText('Could not read the history.', 600, 330); busy.fillStyle = '#8a909c'; busy.font = "500 20px 'JetBrains Mono', monospace"; busy.fillText((e.message || String(e)).slice(0, 80), 600, 372); busy.textAlign = 'left'; toast('Could not read the history: ' + (e.message || e).toString().slice(0, 90)) }
   };
   $$('.arts button').forEach(b => b.onclick = () => { art = b.dataset.a; draw() });
   $('#pdl').onclick = () => { if (!last) return toast('Pick a position first.'); const a = document.createElement('a'); a.download = `noirve-pnl-${sel}.png`; a.href = $('#pc').toDataURL('image/png'); a.click() };

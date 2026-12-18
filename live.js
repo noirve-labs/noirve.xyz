@@ -225,15 +225,50 @@
     const ev = pair.interface;
     const tDep = ev.getEvent('DepositedToBins').topicHash, tWd = ev.getEvent('WithdrawnFromBins').topicHash;
     const who = E.zeroPadValue(E.getAddress(owner || viewer || user), 32);
-    const logs = await provider.getLogs({ address: P.pair, topics: [[tDep, tWd], null, who], fromBlock: cfg.startBlock || 0, toBlock: 'latest' });
-    const mask = (1n << 128n) - 1n, priceAt = {};
+    // Public RPCs cap one log query (Robinhood Chain: 10,000,000 blocks), so read in windows from the
+    // deploy block. Without a known deploy block, look back at most LOOKBACK blocks.
+    const STEP = 5_000_000, LOOKBACK = 50_000_000;
+    const latest = await provider.getBlockNumber();
+    let from = Number(cfg.startBlock || 0);
+    if (!from) from = Math.max(0, latest - LOOKBACK);
+    // One event signature per query: Robinhood Chain's RPC allows a far wider block range for single-value topics.
+    // If an RPC still refuses, use the limit it names in its error ("only N are allowed"), or halve the window.
+    const logs = [];
+    for (const topic of [tDep, tWd]) {
+      let step = STEP;
+      for (let a = from; a <= latest;) {
+        const b = Math.min(latest, a + step - 1);
+        try {
+          logs.push(...await provider.getLogs({ address: P.pair, topics: [topic, null, who], fromBlock: a, toBlock: b }));
+          a = b + 1;
+        } catch (e) {
+          const m = /only (\d+) are allowed/.exec(JSON.stringify(e.error || e.info || e.message || e));
+          const next = m ? Math.max(1, Number(m[1])) : Math.floor(step / 2);
+          if (next >= step || step <= 1000) throw e;
+          step = next;
+        }
+      }
+    }
+    const mask = (1n << 128n) - 1n;
     let putIn = 0, tookOut = 0;
+    const actAt = {};
     for (const lg of logs) {
       const d = ev.parseLog(lg);
-      if (!(lg.blockNumber in priceAt)) priceAt[lg.blockNumber] = Number(await pair.getActiveId({ blockTag: lg.blockNumber }));
-      const p = pOf(P, priceAt[lg.blockNumber]);
-      let v = 0;
-      for (const a of d.args.amounts) { const n = BigInt(a); v += raw2n(n & mask, P.tokenX.decimals) * p + raw2n(n >> 128n, P.tokenY.decimals) }
+      const rows = d.args.amounts.map((a, k) => { const n = BigInt(a); return { id: Number(d.args.ids[k]), x: raw2n(n & mask, P.tokenX.decimals), y: raw2n(n >> 128n, P.tokenY.decimals) } });
+      // The pool price at that moment, read from the event itself: in Liquidity Book only the active bin holds
+      // both tokens, bins below hold only the quote, bins above only the token. Public RPCs keep no old state,
+      // so this is the fallback order: the event, then an archive read, then today's active bin.
+      let act = (rows.find(r => r.x > 0 && r.y > 0) || {}).id;
+      if (act == null) {
+        const ys = rows.filter(r => r.y > 0).map(r => r.id), xs = rows.filter(r => r.x > 0).map(r => r.id);
+        if (ys.length && xs.length) act = Math.round((Math.max(...ys) + Math.min(...xs)) / 2);
+      }
+      if (act == null) {
+        if (!(lg.blockNumber in actAt)) { try { actAt[lg.blockNumber] = Number(await pair.getActiveId({ blockTag: lg.blockNumber })) } catch { actAt[lg.blockNumber] = P.act } }
+        act = actAt[lg.blockNumber];
+      }
+      const p = pOf(P, act);
+      const v = rows.reduce((s, r) => s + r.x * p + r.y, 0);
       if (lg.topics[0] === tDep) putIn += v; else tookOut += v;
     }
     return { putIn, tookOut, events: logs.length };
