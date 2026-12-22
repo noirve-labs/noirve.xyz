@@ -4,7 +4,7 @@
   const CFG = {
     CA: '', // $NOIR contract address. Empty = "not launched yet". Post it on X first, then paste it here.
     X: 'https://x.com/noirvexyz',
-    TG: '', // Telegram link (https://t.me/...). Empty = shown as "soon".
+    TG: 'https://t.me/noirvexyz', // Telegram link (https://t.me/...). Empty = shown as "soon".
     GH: 'https://github.com/noirve-labs'
   };
 
