@@ -319,7 +319,7 @@ ${row('Pairs (pools)', 'One contract per pool, made by the factory. Holds the bi
 ${row('$NOIR', 'Plain ERC-20: fixed supply minted once, no owner, no mint, no transfer tax. The address is posted on X first, then here.', null)}
 ${toks.join('')}</tbody></table></div>
 <div class="pg" style="margin-top:14px"><div class="panel" style="padding:18px"><div class="k" style="color:var(--ink)">NETWORK</div>
-${[['Network', cfg ? (cfg.chainName || 'chain') + ' · id ' + cfg.chainId : 'Robinhood Chain · id 4663 (testnet 46630)'], ['Gas', 'ETH'], ['Quote assets', 'USDG and ETH (as WETH)'], ['Based on', 'Liquidity Book v2.2 by LFJ, MIT licence'], ['Audit', 'Not audited yet'], ['Source', 'Open source; repo link posted at launch']].map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
+${[['Network', cfg ? (cfg.chainName || 'chain') + ' · id ' + cfg.chainId : 'Robinhood Chain · id 4663 (testnet 46630)'], ['Gas', 'ETH'], ['Quote assets', 'USDG and ETH (as WETH)'], ['Based on', 'Liquidity Book v2.2 by LFJ, MIT licence'], ['Status', 'BETA, testnet only'], ['Audit', 'Not audited yet'], ['Source', 'Open source; repo link posted at launch']].map(([k, v]) => `<div class="kv"><span>${k}</span><b>${v}</b></div>`).join('')}</div>
 <div class="panel" style="padding:18px"><div class="k" style="color:var(--ink)">HOW TO CHECK AN ADDRESS</div><ol class="small" style="padding-left:18px">
 <li>Compare the address in your wallet's approve screen with this page, character by character at the start and the end.</li>
 <li>NOIRVE posts every address on X before it is used. A token with the same name at another address is not NOIRVE.</li>
