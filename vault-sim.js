@@ -158,10 +158,10 @@ function vaultPut(P, w = 5) {
 }
 
 function vVault() {
-  const live = !!window.LIVE;
-  V.innerHTML = `<div class="ph"><div><div class="k">// VAULT · IN DEVELOPMENT</div><h1>Every trade leaves something behind</h1><p>NOIRVE keeps 5% of each swap fee. The Vault is built to put that share back into the same pools as liquidity, so the pools get deeper as people trade.</p></div><span class="tag g" style="white-space:nowrap">NOT DEPLOYED · NOT AUDITED</span></div>
+  const live = !!window.LIVE, cfg = live && LIVE.info ? LIVE.info().cfg : null, va = cfg && cfg.contracts.vault;
+  V.innerHTML = `<div class="ph"><div><div class="k">// VAULT · IN DEVELOPMENT</div><h1>Every trade leaves something behind</h1><p>NOIRVE keeps 5% of each swap fee. The Vault is built to put that share back into the same pools as liquidity, so the pools get deeper as people trade.</p></div><span class="tag g" style="white-space:nowrap">TESTNET ONLY · NOT AUDITED</span></div>
 <div class="vflow">${[['A swap pays a fee', '95% goes to the people providing liquidity. 5% goes to the Vault.'], ['The Vault collects it', 'It arrives as the two tokens of that pool: the stock token and USDG or ETH.'], ['It goes back as liquidity', 'Stock tokens into the bins above the price, the other token into the bins below. Nothing is bought or sold.'], ['The pool gets deeper', 'Bigger trades fit with less price impact, and the Vault’s bins earn fees too.']].map(([h, d], i) => `<div class="panel"><i>${i + 1}</i><b>${h}</b><p>${d}</p></div>`).join('')}</div>
-${live ? `<div class="panel fnote" style="margin-top:14px"><span>The Vault contract is not on this network yet.</span> <a href="app.html?chain=sim#/vault">Try the loop in the simulator</a></div>` : `<div class="panel" style="margin-top:14px;padding:18px" id="vt"></div>`}
+${va ? `<div class="panel" style="margin-top:14px;padding:18px"><div class="kv"><span>CONTRACT</span><b><a href="${cfg.explorer}/address/${va}" target="_blank" rel="noopener"><code class="ca">${va}</code></a></b></div><div id="vl"></div></div>` : live ? `<div class="panel fnote" style="margin-top:14px"><span>The Vault contract is not on this network yet.</span> <a href="app.html?chain=sim#/vault">Try the loop in the simulator</a></div>` : `<div class="panel" style="margin-top:14px;padding:18px" id="vt"></div>`}
 <div class="pg" style="margin-top:14px"><div class="panel" style="padding:18px"><div class="k" style="color:var(--ink)">HOW MUCH WOULD THAT BE?</div>
 <label class="l" for="c_v">Trading volume per day · <span id="c_vn"></span></label><input class="rng" type="range" id="c_v" min="3" max="8" step="0.1" value="5">
 <label class="l" for="c_f">Average swap fee · <span id="c_fn"></span></label><input class="rng" type="range" id="c_f" min="0.02" max="1" step="0.02" value="0.2">
@@ -170,6 +170,15 @@ ${live ? `<div class="panel fnote" style="margin-top:14px"><span>The Vault contr
 <div id="c_o" style="margin-top:14px"></div><p class="small">Arithmetic, not a forecast. You choose every number. NOIRVE has no mainnet volume today. It assumes half the Vault is stock tokens, and leaves out fees the Vault earns and losses from the mix changing.</p></div>
 <div class="panel" style="padding:18px"><div class="k" style="color:var(--ink)">THE RULES IN THE CONTRACT</div><table class="vr"><tr><th>Swap tokens</th><td>Never. There is no swap function.</td></tr><tr><th>Pay holders</th><td>No. There is no claim. Holding $NOIR gives no right to the Vault.</td></tr><tr><th>Collect fees</th><td>Anyone can call it. The fees can only go to the Vault.</td></tr><tr><th>Place or move</th><td>Only the keeper or the owner. Placing also needs the price to be close to its own 10-minute average.</td></tr><tr><th>Take tokens out</th><td>Only the owner, after a public 7-day wait on chain.</td></tr></table>
 <p class="small">The Vault can lose value. Stock tokens can fall, and a pool position can end up worth less than the tokens put in. The owner is trusted to run it: until that is a multisig, one key controls it.</p></div></div>`;
+  if (va) (async () => { // read straight from the chain: fees still in each pool, and what the Vault has placed
+    const E = window.ethers, pr = new E.JsonRpcProvider(cfg.rpc, undefined, { staticNetwork: true }), lens = new E.Contract(cfg.contracts.lens, ['function findPosition(address,address,uint24) view returns (tuple(uint24 id,uint256 shares,uint256 amountX,uint256 amountY)[] position,uint256 totalX,uint256 totalY)'], pr);
+    const rows = await Promise.all(Object.values(S.pools).filter(P => P.pair).map(async P => {
+      const f = await new E.Contract(P.pair, ['function getProtocolFees() view returns (uint128,uint128)'], pr).getProtocolFees(), q = await lens.findPosition(P.pair, va, 60);
+      const v = (x, y) => toUsd(Number(E.formatUnits(x, P.tokenX.decimals)) * pOf(P, P.act) + Number(E.formatUnits(y, P.tokenY.decimals)), P); return [P, v(f[0], f[1]), v(q.totalX, q.totalY)];
+    }));
+    const el = $('#vl'); if (!el) return; el.innerHTML = `<table style="margin-top:12px"><thead><tr><th>POOL</th><th>WAITING</th><th>PLACED BY THE VAULT</th></tr></thead><tbody>${rows.map(([P, a, b]) => `<tr class="row" data-id="${pid(P)}"><td><b>${P.x} / ${P.y}</b></td><td>${usd(a)}</td><td>${usd(b)}</td></tr>`).join('')}</tbody></table>`;
+    $$('#vl tr.row').forEach(r => r.onclick = () => location.hash = '#/pool/' + r.dataset.id); i18(el);
+  })().catch(() => { const el = $('#vl'); if (el) el.textContent = 'The chain did not answer. Open this page again in a minute.' });
   if (!live) {
     const pools = () => Object.values(S.pools).filter(P => isStock(P.x));
     const draw = () => {

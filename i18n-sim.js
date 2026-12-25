@@ -49,7 +49,7 @@ Loading live prices…
 // VAULT · IN DEVELOPMENT
 Every trade leaves something behind
 NOIRVE keeps 5% of each swap fee. The Vault is built to put that share back into the same pools as liquidity, so the pools get deeper as people trade.
-NOT DEPLOYED · NOT AUDITED
+TESTNET ONLY · NOT AUDITED
 A swap pays a fee
 95% goes to the people providing liquidity. 5% goes to the Vault.
 The Vault collects it
@@ -143,7 +143,7 @@ Memuat harga langsung…
 // VAULT · DALAM PENGEMBANGAN
 Setiap trading meninggalkan sesuatu
 NOIRVE menyimpan 5% dari setiap fee swap. Vault dirancang untuk mengembalikan bagian itu ke pool yang sama sebagai likuiditas, sehingga pool makin dalam seiring orang bertransaksi.
-BELUM DIPASANG · BELUM DIAUDIT
+HANYA TESTNET · BELUM DIAUDIT
 Swap membayar fee
 95% untuk penyedia likuiditas. 5% masuk ke Vault.
 Vault mengumpulkannya
@@ -250,7 +250,7 @@ NOIRVE 没有主网池子。这是区间算法在该价格走势下得出的结�
 // 金库 · 开发中
 每笔交易都会留下一点
 NOIRVE 保留每笔兑换手续费的 5%。金库的设计是把这部分作为流动性放回同一个池子，让池子随着交易越来越深。
-未部署 · 未审计
+仅测试网 · 未审计
 兑换支付手续费
 95% 归流动性提供者，5% 进入金库。
 金库收取
@@ -357,7 +357,7 @@ bin step の基本手数料で、95% があなたの分です。変動手数料�
 // VAULT · 開発中
 すべての取引が何かを残す
 NOIRVE は各スワップ手数料の 5% を受け取ります。Vault はその分を同じプールに流動性として戻す設計で、取引されるほどプールが深くなります。
-未デプロイ · 未監査
+テストネットのみ · 未監査
 スワップが手数料を払う
 95% は流動性の提供者へ、5% は Vault へ。
 Vault が受け取る
@@ -464,7 +464,7 @@ bin step의 기본 수수료이며 95%가 당신 몫입니다. 변동 수수료�
 // 볼트 · 개발 중
 모든 거래가 무언가를 남깁니다
 NOIRVE는 스왑 수수료의 5%를 가져갑니다. 볼트는 그 몫을 같은 풀에 유동성으로 되돌리도록 설계되어, 거래될수록 풀이 깊어집니다.
-미배포 · 미감사
+테스트넷 전용 · 미감사
 스왑이 수수료를 냅니다
 95%는 유동성 제공자에게, 5%는 볼트로 갑니다.
 볼트가 모읍니다
@@ -571,7 +571,7 @@ Cargando precios en vivo…
 // VAULT · EN DESARROLLO
 Cada operación deja algo
 NOIRVE se queda con el 5% de cada comisión de swap. El Vault está pensado para devolver esa parte a los mismos pools como liquidez, para que sean más profundos a medida que la gente opera.
-SIN DESPLEGAR · SIN AUDITAR
+SOLO TESTNET · SIN AUDITAR
 Un swap paga una comisión
 El 95% va a quienes aportan liquidez. El 5% va al Vault.
 El Vault la recoge
@@ -678,7 +678,7 @@ Carregando preços ao vivo…
 // VAULT · EM DESENVOLVIMENTO
 Cada negociação deixa algo
 A NOIRVE fica com 5% de cada taxa de swap. O Vault foi projetado para devolver essa parte aos mesmos pools como liquidez, para que fiquem mais profundos conforme as pessoas negociam.
-NÃO IMPLANTADO · NÃO AUDITADO
+SÓ TESTNET · NÃO AUDITADO
 Um swap paga uma taxa
 95% vai para quem fornece liquidez. 5% vai para o Vault.
 O Vault coleta
@@ -785,7 +785,7 @@ Colocado nos pools após {1} dias
 // ХРАНИЛИЩЕ · В РАЗРАБОТКЕ
 Каждая сделка что-то оставляет
 NOIRVE оставляет себе 5% каждой комиссии за обмен. Хранилище задумано так, чтобы возвращать эту долю в те же пулы как ликвидность: чем больше торгуют, тем глубже пулы.
-НЕ РАЗВЁРНУТО · БЕЗ АУДИТА
+ТОЛЬКО ТЕСТНЕТ · БЕЗ АУДИТА
 Обмен платит комиссию
 95% получают поставщики ликвидности, 5% идёт в Хранилище.
 Хранилище собирает её
@@ -892,7 +892,7 @@ Canlı fiyatlar yükleniyor…
 // VAULT · GELİŞTİRİLİYOR
 Her işlem bir şey bırakır
 NOIRVE her swap ücretinin %5’ini tutar. Vault, bu payı aynı havuzlara likidite olarak geri koymak için tasarlandı; insanlar işlem yaptıkça havuzlar derinleşir.
-DAĞITILMADI · DENETLENMEDİ
+YALNIZCA TESTNET · DENETLENMEDİ
 Swap ücret öder
 %95 likidite sağlayanlara, %5 Vault’a gider.
 Vault toplar
@@ -999,7 +999,7 @@ trong cả kỳ
 // VAULT · ĐANG PHÁT TRIỂN
 Mỗi giao dịch đều để lại một chút
 NOIRVE giữ 5% mỗi khoản phí swap. Vault được thiết kế để đưa phần đó trở lại chính các pool ấy dưới dạng thanh khoản, nên pool sâu hơn khi có người giao dịch.
-CHƯA TRIỂN KHAI · CHƯA KIỂM TOÁN
+CHỈ TESTNET · CHƯA KIỂM TOÁN
 Swap trả phí
 95% cho người cung cấp thanh khoản. 5% vào Vault.
 Vault thu phí
