@@ -129,6 +129,7 @@ h1,h2,.big{font-family:'Unbounded',sans-serif;font-weight:700;letter-spacing:-.0
 #bot ul{list-style:none;margin-top:18px;font-size:11.5px}
 #bot li{padding:9px 0;border-bottom:1px solid var(--line);display:flex;gap:12px}
 #bot li b{color:var(--gold);font-weight:600;min-width:86px}
+#tgJoin{display:inline-block;margin-top:14px;text-decoration:none}
 #bot .fine{font-size:10px;color:var(--dim);margin-top:14px;line-height:1.6}
 /* token */
 #noir{right:8vw;top:50%;transform:translateY(-50%);width:380px;border:1px solid var(--line);background:rgba(255,255,255,.55);backdrop-filter:blur(12px);padding:28px}
@@ -195,7 +196,7 @@ body,body .pill,body #noir,body #stats{transition:background .6s,color .6s}
 <!-- 5 bot -->
 <div class="ui sec" id="bot" data-s="5"><div class="k">// 05 — NOIRVE BOT</div><h2>Watch from<br>a chat.</h2><p>Pools, prices, quotes and your positions in Telegram, and a message when a position leaves its range. Every move is signed in your own wallet, never by the bot.</p>
 <ul><li><b>/pool</b>Price, reserves and the fee now for any pool</li><li><b>/quote</b>Estimate a swap before you make it</li><li><b>/position</b>Any wallet's positions, read from the chain</li><li><b>/agent</b>A message with the plan when your range is left behind</li><li><b>/swap</b>A link to sign the swap in your own wallet</li></ul>
-<p class="fine">Screens use sample values. The bot never holds a key or moves funds, and nobody from NOIRVE will ever ask for your seed phrase.</p></div>
+<p class="fine">Screens use sample values. The bot never holds a key or moves funds, and nobody from NOIRVE will ever ask for your seed phrase.</p><a class="pill gold" id="tgJoin" href="https://t.me/noirvechat" target="_blank" rel="noopener">Join the group</a></div>
 
 <!-- 6 token -->
 <div class="ui sec" id="noir" data-s="6"><div class="k">// 06 — THE TOKEN</div><h2>$NOIR</h2><p>The Noirve token arrives soon. Its contract address will be posted here and on Noirve's X first. Anything announced anywhere else is not us.</p>
@@ -215,7 +216,7 @@ body,body .pill,body #noir,body #stats{transition:background .6s,color .6s}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="i18n.js?v=2"></script>
+<script src="i18n.js?v=3"></script>
 <script>
 (function(){const T=NV.T;
 document.getElementById('topr').innerHTML=NV.bar('app.html#/pools');NV.wireBar(document.getElementById('topr'));
@@ -224,11 +225,12 @@ const cw=document.getElementById('caWrap');cw.innerHTML=NV.caBox();NV.wireCa(cw)
 NV.apply([['#heroT .big','hero.big',1],['#heroT > p','hero.p',1],['#hint','hint'],['#prod > .k','prod.k'],['#pS','beta'],['#prod .idx:last-child','drag'],
 ['#shapes > .k','sh.k'],['#shapes h2','sh.h',1],['#shD','sh.d'],['#feeBox > .k','fee.k'],['#feeBox small','fee.small'],['#feeL','fee.calm'],
 ['#tok > .k','tok.k'],['#tok h2','tok.h',1],['#tok > p:not(.fine)','tok.p'],['#tok .fine','tok.fine'],['#howT > .k','how.k'],['#howT h2','how.h'],['#clickHint','how.click'],
-['#bot > .k','bot.k'],['#bot h2','bot.h',1],['#bot > p:not(.fine)','bot.p'],['#bot .fine','bot.fine'],['#noir > .k','noir.k'],['#noir > p','noir.p'],['#noir .ca span','noir.contract'],['#noir .ver','noir.ver',1],
+['#bot > .k','bot.k'],['#bot h2','bot.h',1],['#bot > p:not(.fine)','bot.p'],['#bot .fine','bot.fine'],['#tgJoin','bot.join'],['#noir > .k','noir.k'],['#noir > p','noir.p'],['#noir .ca span','noir.contract'],['#noir .ver','noir.ver',1],
 ['#nav [data-g="0"]','nav.home'],['#nav [data-g="1"]','nav.products'],['#nav [data-g="2"]','nav.shapes'],['#nav [data-g="3"]','nav.tokens'],['#nav [data-g="4"]','nav.how'],['#nav [data-g="5"]','nav.bot']]);
 const m=document.getElementById('mani');m.innerHTML='<div class="k">////// Manifesto</div>'+T('mani')+' '+T('mani2');
 const sk=['stat.pools','stat.tvl','stat.vol','stat.fees','stat.status'];document.querySelectorAll('#stats > div').forEach((d,i)=>{const b=d.querySelector('b');if(sk[i]&&b){d.firstChild.textContent=T(sk[i]);if(i===4)b.textContent=T('stat.launch')}});
 const bl=['bot.l1','bot.l2','bot.l3','bot.l4','bot.l5'];document.querySelectorAll('#bot li').forEach((li,i)=>{const b=li.querySelector('b');li.textContent='';li.appendChild(b);li.appendChild(document.createTextNode(T(bl[i])))});
+const tj=document.getElementById('tgJoin');if(NV.CFG.TG)tj.href=NV.CFG.TG;else tj.remove();
 const nb=document.querySelector('#noir .ca b');nb.textContent=NV.CFG.CA||T('noir.tba');
 const bt=document.querySelectorAll('#noir .btns a');const bk=[null,null,'btn.docs','btn.agent','btn.pnl','btn.contracts'];
 bt.forEach((a,i)=>{if(i===0){a.href=NV.CFG.X}else if(i===1){if(NV.CFG.TG)a.href=NV.CFG.TG;else{a.removeAttribute('href');a.removeAttribute('target');a.style.opacity='.5';a.title='Telegram: '+T('top.soon')}}else if(bk[i])a.textContent=T(bk[i])});
