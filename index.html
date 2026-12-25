@@ -177,7 +177,7 @@ body,body .pill,body #noir,body #stats{transition:background .6s,color .6s}
 <div class="ui sec" id="hint" data-s="0">SCROLL TO BREAK THE STONE ↓</div>
 
 <!-- 1 products -->
-<div class="ui sec" id="prod" data-s="1"><div class="k">// 01 — THE PRODUCTS</div><div class="row"><button class="arw" id="pPrev">←</button><h2 id="pT">NOIRVE POOLS</h2><button class="arw" id="pNext">→</button></div><p id="pD"></p><span class="tag" id="pS">BETA · TESTNET</span><div class="idx" id="pI">01 / 04</div><div class="idx">DRAG TO ROTATE</div></div>
+<div class="ui sec" id="prod" data-s="1"><div class="k">// 01 — THE PRODUCTS</div><div class="row"><button class="arw" id="pPrev">←</button><h2 id="pT">NOIRVE POOLS</h2><button class="arw" id="pNext">→</button></div><p id="pD"></p><span class="tag" id="pS">BETA · TESTNET</span><a class="pill" id="pGo" href="app.html#/sim" style="display:none;margin-left:8px;text-decoration:none"></a><div class="idx" id="pI">01 / 06</div><div class="idx">DRAG TO ROTATE</div></div>
 
 <!-- 2 shapes -->
 <div class="ui sec lcap" id="shapes" data-s="2"><div class="k">// 02 — SHAPE YOUR LIQUIDITY</div><h2>Every bin,<br>its own price.</h2><p id="shD">Spread evenly with Spot, gather near the price with Curve, or wait at the edges with Bid-Ask. Swaps inside one bin fill at one price: zero slippage until the bin runs dry.</p><div class="tabs"><button class="pill on" data-sh="0">Spot</button><button class="pill" data-sh="1">Curve</button><button class="pill" data-sh="2">Bid-Ask</button></div></div>
@@ -215,7 +215,7 @@ body,body .pill,body #noir,body #stats{transition:background .6s,color .6s}
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="i18n.js?v=1"></script>
+<script src="i18n.js?v=2"></script>
 <script>
 (function(){const T=NV.T;
 document.getElementById('topr').innerHTML=NV.bar('app.html#/pools');NV.wireBar(document.getElementById('topr'));
@@ -226,7 +226,7 @@ NV.apply([['#heroT .big','hero.big',1],['#heroT > p','hero.p',1],['#hint','hint'
 ['#tok > .k','tok.k'],['#tok h2','tok.h',1],['#tok > p:not(.fine)','tok.p'],['#tok .fine','tok.fine'],['#howT > .k','how.k'],['#howT h2','how.h'],['#clickHint','how.click'],
 ['#bot > .k','bot.k'],['#bot h2','bot.h',1],['#bot > p:not(.fine)','bot.p'],['#bot .fine','bot.fine'],['#noir > .k','noir.k'],['#noir > p','noir.p'],['#noir .ca span','noir.contract'],['#noir .ver','noir.ver',1],
 ['#nav [data-g="0"]','nav.home'],['#nav [data-g="1"]','nav.products'],['#nav [data-g="2"]','nav.shapes'],['#nav [data-g="3"]','nav.tokens'],['#nav [data-g="4"]','nav.how'],['#nav [data-g="5"]','nav.bot']]);
-const m=document.getElementById('mani');m.innerHTML='<div class="k">////// Manifesto</div>'+T('mani');
+const m=document.getElementById('mani');m.innerHTML='<div class="k">////// Manifesto</div>'+T('mani')+' '+T('mani2');
 const sk=['stat.pools','stat.tvl','stat.vol','stat.fees','stat.status'];document.querySelectorAll('#stats > div').forEach((d,i)=>{const b=d.querySelector('b');if(sk[i]&&b){d.firstChild.textContent=T(sk[i]);if(i===4)b.textContent=T('stat.launch')}});
 const bl=['bot.l1','bot.l2','bot.l3','bot.l4','bot.l5'];document.querySelectorAll('#bot li').forEach((li,i)=>{const b=li.querySelector('b');li.textContent='';li.appendChild(b);li.appendChild(document.createTextNode(T(bl[i])))});
 const nb=document.querySelector('#noir .ca b');nb.textContent=NV.CFG.CA||T('noir.tba');
@@ -494,10 +494,16 @@ function shapeBins(){const a=new Float32Array(PN*3);const B=21;for(let i=0;i<PN;
 function shapeCurve(){const a=new Float32Array(PN*3);for(let i=0;i<PN;i++){const x=(Math.random()-.5)*7,z=(Math.random()-.5)*7,r=x*x+z*z;if(r>12.25){i--;continue}a[i*3]=x;a[i*3+1]=2.8*Math.exp(-r/2.2)+.05;a[i*3+2]=z}return a}
 function shapeFees(){const a=new Float32Array(PN*3);for(let i=0;i<PN;i++){const t=Math.random()*Math.PI*2,k=Math.random();const R=2.6+Math.sin(t*5)*.25,tube=.12+.08*Math.sin(t*9);const u=Math.random()*Math.PI*2;const y=1.3+Math.sin(t*6)*.7;a[i*3]=Math.cos(t)*(R+Math.cos(u)*tube);a[i*3+1]=y+Math.sin(u)*tube;a[i*3+2]=Math.sin(t)*(R+Math.cos(u)*tube);if(k<.25){a[i*3]*=Math.random();a[i*3+2]*=Math.random();a[i*3+1]=Math.random()*.08}}return a}
 function shapeBot(){const a=new Float32Array(PN*3);for(let i=0;i<PN;i++){const k=Math.random();if(k<.82){const u=Math.random()*2-1,t=Math.random()*Math.PI*2,s=Math.sqrt(1-u*u);a[i*3]=Math.cos(t)*s*2.4;a[i*3+1]=1.7+u*1.45;a[i*3+2]=Math.sin(t)*s*.9}else if(k<.9){const q=Math.random();a[i*3]=-1.4-q*.9+(Math.random()-.5)*.3*(1-q);a[i*3+1]=.55-q*.6;a[i*3+2]=(Math.random()-.5)*.3*(1-q)}else{const d=Math.floor(Math.random()*3);const u=Math.random()*2-1,t=Math.random()*6.28,s=Math.sqrt(1-u*u);a[i*3]=(d-1)*.85+Math.cos(t)*s*.22;a[i*3+1]=1.7+u*.22;a[i*3+2]=1.0+Math.sin(t)*s*.22}}return a}
-const SHAPES=[shapeBins(),shapeCurve(),shapeFees(),shapeBot()];
+// price path walking through a band of bins
+function shapeSim(){const a=new Float32Array(PN*3),py=x=>1.55+.75*Math.sin(x*1.15+.4)+.38*Math.sin(x*2.9)+.16*Math.sin(x*6.3);for(let i=0;i<PN;i++){const k=Math.random(),x=(Math.random()-.5)*7;if(k<.5){a[i*3]=x;a[i*3+1]=py(x)+(Math.random()-.5)*.11;a[i*3+2]=(Math.random()-.5)*.2}else if(k<.72){const s=Math.random()<.5;a[i*3]=x;a[i*3+1]=(s?2.35:.8)+(Math.random()-.5)*.05;a[i*3+2]=(Math.random()-.5)*1.6}else{const c=Math.round((x+3.5)/.35)*.35-3.5;a[i*3]=c+(Math.random()-.5)*.17;a[i*3+1]=Math.random()*.55*(.4+Math.abs(Math.sin(c*5.1)));a[i*3+2]=(Math.random()-.5)*.17}}return a}
+// a round vault door: rim, spokes, hub, and coins piling up at its foot
+function shapeVault(){const a=new Float32Array(PN*3);for(let i=0;i<PN;i++){const k=Math.random(),t=Math.random()*Math.PI*2,j=()=>(Math.random()-.5);let x,y,z;if(k<.42){const u=Math.random()*6.283,r=1.6+Math.cos(u)*.16;x=Math.cos(t)*r;y=1.72+Math.sin(t)*r;z=Math.sin(u)*.16}else if(k<.6){const n=Math.floor(Math.random()*6)*Math.PI/3+.26,r=.3+Math.random()*1.2;x=Math.cos(n)*r+j()*.09;y=1.72+Math.sin(n)*r+j()*.09;z=j()*.14}else if(k<.7){const r=Math.sqrt(Math.random())*.36;x=Math.cos(t)*r;y=1.72+Math.sin(t)*r;z=.12+j()*.12}else{const n=Math.floor(Math.random()*9),q=n/9*6.283+.35,h=1+(n*5)%6,l=Math.floor(Math.random()*h),r=Math.sqrt(Math.random())*.3;x=Math.cos(q)*2.75+Math.cos(t)*r;y=l*.15+Math.random()*.08;z=Math.sin(q)*2.1+Math.sin(t)*r}a[i*3]=x;a[i*3+1]=y;a[i*3+2]=z}return a}
+const SHAPES=[shapeBins(),shapeCurve(),shapeSim(),shapeFees(),shapeVault(),shapeBot()];
 const PRODS=[{t:NV.T('p1t'),d:NV.T('p1d')},
 {t:NV.T('p2t'),d:NV.T('p2d')},
+{t:NV.T('p5t'),d:NV.T('p5d'),go:'app.html#/sim'},
 {t:NV.T('p3t'),d:NV.T('p3d')},
+{t:NV.T('p6t'),d:NV.T('p6d'),go:'app.html#/vault',dev:1},
 {t:NV.T('p4t'),d:NV.T('p4d')}];
 let prodIdx=0,prodLock=0;
 {const g=G[1];const geo=new THREE.BufferGeometry();pA=new THREE.BufferAttribute(SHAPES[0].slice(),3);pB=new THREE.BufferAttribute(SHAPES[0].slice(),3);const r=new Float32Array(PN);for(let i=0;i<PN;i++)r[i]=Math.random();
@@ -514,9 +520,9 @@ const rim=new THREE.Mesh(new THREE.TorusGeometry(r*.985,.012,8,200),new THREE.Me
 for(let i=0;i<2;i++){const a=new THREE.Mesh(new THREE.TorusGeometry(5.4+i*.6,.014,8,200,Math.PI),new THREE.MeshBasicMaterial({color:L('#16171c'),transparent:true,opacity:.45-i*.15}));a.position.set(0,-.5,-1.5-i);g.add(a)}
 const floor=new THREE.Mesh(new THREE.CircleGeometry(30,64),new THREE.MeshLambertMaterial({color:L('#e9edf2')}));floor.rotation.x=-Math.PI/2;floor.position.y=-.5;floor.receiveShadow=true;}
 function windIn(){const a=pA.array;for(let k=0;k<PN;k++){a[k*3]=-16-Math.random()*14;a[k*3+1]=Math.random()*5-.5;a[k*3+2]=(Math.random()-.5)*12}pA.needsUpdate=true;pB.array.set(SHAPES[prodIdx]);pB.needsUpdate=true;prodU.uM.value=0}
-function setProd(i,user){i=(i+4)%4;if(user)prodLock=performance.now();if(i===prodIdx&&!user)return;if(i===prodIdx)return;
+function setProd(i,user){i=(i+6)%6;if(user)prodLock=performance.now();if(i===prodIdx&&!user)return;if(i===prodIdx)return;
 const cur=new Float32Array(PN*3);const m=prodU.uM.value,a=pA.array,b=pB.array;for(let k=0;k<PN*3;k++)cur[k]=a[k]+(b[k]-a[k])*m;pA.array.set(cur);pB.array.set(SHAPES[i]);pA.needsUpdate=pB.needsUpdate=true;prodU.uM.value=0;prodIdx=i;
-scramble($('#pT'),PRODS[i].t);$('#pD').textContent=PRODS[i].d;$('#pI').textContent=`0${i+1} / 04`;swish()}
+scramble($('#pT'),PRODS[i].t);$('#pD').textContent=PRODS[i].d;$('#pS').textContent=NV.T(PRODS[i].dev?'dev':'beta');{const g=$('#pGo'),u=PRODS[i].go;g.style.display=u?'inline-block':'none';if(u){g.href=u;g.textContent=NV.T('top.launch')+' →'}}$('#pI').textContent=`0${i+1} / 06`;swish()}
 $('#pPrev').onclick=()=>setProd(prodIdx-1,1);$('#pNext').onclick=()=>setProd(prodIdx+1,1);
 
 // ================= 2 SHAPES: 3D liquidity bins

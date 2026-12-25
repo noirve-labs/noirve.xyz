@@ -15,6 +15,7 @@
 
   const D = {
     en: {
+      'app.sim': 'Simulator', 'app.vault': 'Vault', 'p5t': 'SIMULATOR', 'p5d': 'Pick a stock token, a shape and a range, and run it through real Robinhood Chain prices. See the fees, the losses and what just holding would have done. No wallet, no money.', 'p6t': 'NOIRVE VAULT', 'p6d': 'The protocol keeps 5% of each swap fee. The Vault is built to put it back into the same pools as liquidity, so every trade leaves the pool a little deeper. It never swaps and pays nobody.', 'dev': 'IN DEVELOPMENT', 'mani2': 'The protocol’s own share of the fees is built to go back into the pools.',
       'nav.home': 'Home', 'nav.products': 'Products', 'nav.shapes': 'Shapes', 'nav.tokens': 'Tokens', 'nav.how': 'How', 'nav.bot': 'Bot',
       'top.launch': 'Launch app', 'top.soon': 'soon',
       'ca.soon': '$NOIR is not launched yet. The CA will be posted on X first.', 'ca.copy': 'Copy', 'ca.copied': 'Copied',
@@ -56,6 +57,7 @@
       'app.docsnote': 'The documentation below is in English.'
     },
     zh: {
+      'app.sim': '模拟器', 'app.vault': '金库', 'p5t': '模拟器', 'p5d': '选择股票代币、形状和区间，用 Robinhood Chain 的真实价格跑一遍。看看手续费、亏损，以及单纯持有的结果。无需钱包，无需资金。', 'p6t': 'NOIRVE 金库', 'p6d': '协议从每笔手续费中保留 5%。金库的设计是把它作为流动性放回同一个池子，让每笔交易都使池子更深一点。它从不兑换，也不向任何人付款。', 'dev': '开发中', 'mani2': '协议自己的那份手续费，将回到池子里。',
       'nav.home': '首页', 'nav.products': '产品', 'nav.shapes': '形状', 'nav.tokens': '代币', 'nav.how': '原理', 'nav.bot': '机器人',
       'top.launch': '打开应用', 'top.soon': '即将推出',
       'ca.soon': '$NOIR 尚未发行。合约地址将首先在 X 上公布。', 'ca.copy': '复制', 'ca.copied': '已复制',
@@ -97,6 +99,7 @@
       'app.docsnote': '以下文档为英文。'
     },
     ja: {
+      'app.sim': 'シミュレーター', 'app.vault': 'Vault', 'p5t': 'シミュレーター', 'p5d': '株式トークン、シェイプ、レンジを選び、Robinhood Chain の実際の価格で試します。手数料、損失、そして保有しただけの結果も分かります。ウォレットも資金も不要です。', 'p6t': 'NOIRVE VAULT', 'p6d': 'プロトコルは各スワップ手数料の 5% を受け取ります。Vault はそれを同じプールに流動性として戻す設計で、取引のたびにプールが少し深くなります。スワップはせず、誰にも支払いません。', 'dev': '開発中', 'mani2': 'プロトコルの取り分も、プールへ戻る設計です。',
       'nav.home': 'ホーム', 'nav.products': 'プロダクト', 'nav.shapes': 'シェイプ', 'nav.tokens': 'トークン', 'nav.how': '仕組み', 'nav.bot': 'ボット',
       'top.launch': 'アプリを開く', 'top.soon': '近日公開',
       'ca.soon': '$NOIR はまだローンチしていません。CA は最初に X で公開されます。', 'ca.copy': 'コピー', 'ca.copied': 'コピーしました',
@@ -138,6 +141,7 @@
       'app.docsnote': '以下のドキュメントは英語です。'
     },
     ko: {
+      'app.sim': '시뮬레이터', 'app.vault': '볼트', 'p5t': '시뮬레이터', 'p5d': '주식 토큰, 셰이프, 범위를 고르고 Robinhood Chain의 실제 가격으로 돌려 보세요. 수수료와 손실, 그냥 보유했을 때의 결과까지 보여 줍니다. 지갑도 돈도 필요 없습니다.', 'p6t': 'NOIRVE 볼트', 'p6d': '프로토콜은 스왑 수수료의 5%를 가져갑니다. 볼트는 이를 같은 풀에 유동성으로 되돌리도록 설계되어, 거래할 때마다 풀이 조금씩 깊어집니다. 스왑하지 않으며 누구에게도 지급하지 않습니다.', 'dev': '개발 중', 'mani2': '프로토콜 몫의 수수료도 풀로 돌아가도록 설계되었습니다.',
       'nav.home': '홈', 'nav.products': '제품', 'nav.shapes': '셰이프', 'nav.tokens': '토큰', 'nav.how': '작동 방식', 'nav.bot': '봇',
       'top.launch': '앱 열기', 'top.soon': '곧 공개',
       'ca.soon': '$NOIR는 아직 출시되지 않았습니다. CA는 X에 가장 먼저 공개됩니다.', 'ca.copy': '복사', 'ca.copied': '복사됨',
@@ -179,6 +183,7 @@
       'app.docsnote': '아래 문서는 영어로 되어 있습니다.'
     },
     es: {
+      'app.sim': 'Simulador', 'app.vault': 'Vault', 'p5t': 'SIMULADOR', 'p5d': 'Elige una acción tokenizada, una forma y un rango, y pruébalo con precios reales de Robinhood Chain. Mira las comisiones, las pérdidas y qué habría pasado con solo mantener. Sin wallet, sin dinero.', 'p6t': 'NOIRVE VAULT', 'p6d': 'El protocolo se queda con el 5% de cada comisión. El Vault está diseñado para devolverlo a los mismos pools como liquidez, así cada operación deja el pool un poco más profundo. Nunca hace swaps y no paga a nadie.', 'dev': 'EN DESARROLLO', 'mani2': 'La parte del protocolo está diseñada para volver a los pools.',
       'nav.home': 'Inicio', 'nav.products': 'Productos', 'nav.shapes': 'Formas', 'nav.tokens': 'Tokens', 'nav.how': 'Cómo', 'nav.bot': 'Bot',
       'top.launch': 'Abrir app', 'top.soon': 'pronto',
       'ca.soon': '$NOIR aún no se ha lanzado. El CA se publicará primero en X.', 'ca.copy': 'Copiar', 'ca.copied': 'Copiado',
@@ -220,6 +225,7 @@
       'app.docsnote': 'La documentación de abajo está en inglés.'
     },
     pt: {
+      'app.sim': 'Simulador', 'app.vault': 'Vault', 'p5t': 'SIMULADOR', 'p5d': 'Escolha uma ação tokenizada, um formato e um intervalo, e teste com preços reais da Robinhood Chain. Veja as taxas, as perdas e o que teria acontecido só segurando. Sem carteira, sem dinheiro.', 'p6t': 'NOIRVE VAULT', 'p6d': 'O protocolo fica com 5% de cada taxa. O Vault foi projetado para devolver isso aos mesmos pools como liquidez, e cada negociação deixa o pool um pouco mais profundo. Ele nunca faz swap e não paga ninguém.', 'dev': 'EM DESENVOLVIMENTO', 'mani2': 'A parte do protocolo foi projetada para voltar aos pools.',
       'nav.home': 'Início', 'nav.products': 'Produtos', 'nav.shapes': 'Formatos', 'nav.tokens': 'Tokens', 'nav.how': 'Como', 'nav.bot': 'Bot',
       'top.launch': 'Abrir app', 'top.soon': 'em breve',
       'ca.soon': '$NOIR ainda não foi lançado. O CA será publicado primeiro no X.', 'ca.copy': 'Copiar', 'ca.copied': 'Copiado',
@@ -261,6 +267,7 @@
       'app.docsnote': 'A documentação abaixo está em inglês.'
     },
     ru: {
+      'app.sim': 'Симулятор', 'app.vault': 'Хранилище', 'p5t': 'СИМУЛЯТОР', 'p5d': 'Выберите токен акции, форму и диапазон и прогоните их по реальным ценам Robinhood Chain. Увидите комиссии, убытки и результат простого удержания. Без кошелька и без денег.', 'p6t': 'ХРАНИЛИЩЕ NOIRVE', 'p6d': 'Протокол оставляет себе 5% каждой комиссии. Хранилище задумано так, чтобы возвращать их в те же пулы как ликвидность: каждая сделка делает пул чуть глубже. Оно не совершает обменов и никому не платит.', 'dev': 'В РАЗРАБОТКЕ', 'mani2': 'Доля протокола задумана так, чтобы возвращаться в пулы.',
       'nav.home': 'Главная', 'nav.products': 'Продукты', 'nav.shapes': 'Формы', 'nav.tokens': 'Токены', 'nav.how': 'Как', 'nav.bot': 'Бот',
       'top.launch': 'Открыть приложение', 'top.soon': 'скоро',
       'ca.soon': '$NOIR ещё не запущен. Адрес контракта сначала появится в X.', 'ca.copy': 'Копировать', 'ca.copied': 'Скопировано',
@@ -302,6 +309,7 @@
       'app.docsnote': 'Документация ниже на английском языке.'
     },
     tr: {
+      'app.sim': 'Simülatör', 'app.vault': 'Vault', 'p5t': 'SİMÜLATÖR', 'p5d': 'Bir hisse tokeni, şekil ve aralık seçin; gerçek Robinhood Chain fiyatlarıyla deneyin. Ücretleri, kayıpları ve sadece tutsaydınız ne olacağını görün. Cüzdan yok, para yok.', 'p6t': 'NOIRVE VAULT', 'p6d': 'Protokol her swap ücretinin %5’ini alır. Vault, bunu aynı havuzlara likidite olarak geri koymak için tasarlandı; her işlem havuzu biraz daha derinleştirir. Asla swap yapmaz ve kimseye ödeme yapmaz.', 'dev': 'GELİŞTİRİLİYOR', 'mani2': 'Protokolün payı da havuzlara dönecek şekilde tasarlandı.',
       'nav.home': 'Ana sayfa', 'nav.products': 'Ürünler', 'nav.shapes': 'Şekiller', 'nav.tokens': 'Tokenler', 'nav.how': 'Nasıl', 'nav.bot': 'Bot',
       'top.launch': 'Uygulamayı aç', 'top.soon': 'yakında',
       'ca.soon': '$NOIR henüz çıkmadı. CA önce X üzerinden paylaşılacak.', 'ca.copy': 'Kopyala', 'ca.copied': 'Kopyalandı',
@@ -343,6 +351,7 @@
       'app.docsnote': 'Aşağıdaki belgeler İngilizcedir.'
     },
     vi: {
+      'app.sim': 'Mô phỏng', 'app.vault': 'Vault', 'p5t': 'MÔ PHỎNG', 'p5d': 'Chọn một token cổ phiếu, hình dạng và khoảng giá, rồi chạy thử với giá thật trên Robinhood Chain. Xem phí, khoản lỗ và kết quả nếu chỉ nắm giữ. Không cần ví, không cần tiền.', 'p6t': 'NOIRVE VAULT', 'p6d': 'Giao thức giữ 5% mỗi khoản phí swap. Vault được thiết kế để đưa phần đó trở lại chính các pool dưới dạng thanh khoản, nên mỗi giao dịch làm pool sâu hơn một chút. Vault không bao giờ swap và không trả cho ai.', 'dev': 'ĐANG PHÁT TRIỂN', 'mani2': 'Phần phí của giao thức được thiết kế để quay lại các pool.',
       'nav.home': 'Trang chủ', 'nav.products': 'Sản phẩm', 'nav.shapes': 'Hình dạng', 'nav.tokens': 'Token', 'nav.how': 'Cách hoạt động', 'nav.bot': 'Bot',
       'top.launch': 'Mở ứng dụng', 'top.soon': 'sắp có',
       'ca.soon': '$NOIR chưa ra mắt. CA sẽ được đăng trên X trước tiên.', 'ca.copy': 'Sao chép', 'ca.copied': 'Đã sao chép',
@@ -384,6 +393,7 @@
       'app.docsnote': 'Tài liệu bên dưới bằng tiếng Anh.'
     },
     id: {
+      'app.sim': 'Simulator', 'app.vault': 'Vault', 'p5t': 'SIMULATOR', 'p5d': 'Pilih token saham, bentuk, dan rentang, lalu jalankan dengan harga asli Robinhood Chain. Lihat fee, kerugian, dan hasilnya kalau hanya disimpan. Tanpa dompet, tanpa uang.', 'p6t': 'NOIRVE VAULT', 'p6d': 'Protokol mengambil 5% dari setiap fee swap. Vault dirancang untuk mengembalikannya ke pool yang sama sebagai likuiditas, jadi setiap transaksi membuat pool sedikit lebih dalam. Vault tidak pernah swap dan tidak membayar siapa pun.', 'dev': 'DALAM PENGEMBANGAN', 'mani2': 'Bagian fee milik protokol dirancang untuk kembali ke pool.',
       'nav.home': 'Beranda', 'nav.products': 'Produk', 'nav.shapes': 'Bentuk', 'nav.tokens': 'Token', 'nav.how': 'Cara kerja', 'nav.bot': 'Bot',
       'top.launch': 'Buka aplikasi', 'top.soon': 'segera',
       'ca.soon': '$NOIR belum diluncurkan. CA akan diumumkan pertama kali di X.', 'ca.copy': 'Salin', 'ca.copied': 'Tersalin',

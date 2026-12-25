@@ -614,6 +614,7 @@
   const LIVE_RULES = {"id": [["disimulasikan", "berjalan on-chain"], ["SIMULASI", "{MODE}"], ["simulasi", "on-chain"], ["Simulasi", "On-chain"], ["\\bSIM\\b", "CHAIN"], ["\\bsim\\b", "chain"]], "zh": [["模拟(?!器)", "链上"]], "ja": [["シミュレーション", "オンチェーン"], ["シミュ(?!レーター)", "オンチェーン"]], "ko": [["시뮬레이션됩니다", "온체인입니다"], ["시뮬레이션", "온체인"], ["시뮬(?!레이터)", "온체인"]], "es": [["se simula", "es on-chain"], ["SIMULADO", "{MODE}"], ["SIM\\.", "ON-CHAIN"], ["[Ss]imulad[oa]s?\\b", "on-chain"], ["\\bsim\\.", "on-chain"]], "pt": [["SIMULADO", "{MODE}"], ["SIM\\.", "ON-CHAIN"], ["[Ss]imulad[oa]s?\\b", "on-chain"], ["\\bsim\\.", "on-chain"]], "ru": [["симулируется", "работает он-чейн"], ["СИМУЛЯЦИЯ", "{MODE}"], ["СИМУЛ\\.", "ОН-ЧЕЙН"], ["[Сс]имуляци[яи]", "он-чейн"], ["[Сс]имулированн[а-я]*", "он-чейн"], ["[Сс]имул\\.", "он-чейн"], ["\\(сим\\.\\)", "(он-чейн)"]], "tr": [["simüle edilir", "zincir üstündedir"], ["SİMÜLASYON", "{MODE}"], ["SİM\\.", "ZİNCİR"], ["[Ss]imülasyon", "zincir üstü"], ["[Ss]imüle", "zincir üstü"], ["\\bsim\\.", "zincir"]], "vi": [["được mô phỏng", "chạy on-chain"], ["MÔ PHỎNG", "{MODE}"], ["(?<!trình )mô phỏng", "on-chain"], ["\\bMP\\b", "ON-CHAIN"], ["\\(mp\\)", "(on-chain)"]]};
   const tr = L[lang];
   if (!tr) return;
+  if (window.NVX) { Object.assign(T, NVX.T); P.push(...NVX.P); Object.assign(tr, NVX.L[lang]); } // i18n-sim.js
 
   const norm = s => s.replace(/\s+/g, ' ').trim();
   const textMap = new Map(), blockMap = new Map();
@@ -670,6 +671,7 @@
     root.querySelectorAll('[title]').forEach(e => { const r = txt(e.title); if (r && r !== e.title) e.title = r; });
   }
 
+  NV.sweep = run; // pages that redraw while you drag call this themselves, so English never flashes
   let t = 0;
   const mo = new MutationObserver(() => { clearTimeout(t); t = setTimeout(sweep, 30); });
   function sweep() {
