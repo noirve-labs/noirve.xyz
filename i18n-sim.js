@@ -96,7 +96,23 @@ Run some trades first. Each one pays a fee, and 5% of it shows up here.
 Swap fees per day
 To the Vault per day
 Worth after the price move
-Receives the 5% protocol share and puts it back into the pools as liquidity. Pays nobody; tokens leave only after a public 7-day wait.`;
+Receives the 5% protocol share and puts it back into the pools as liquidity. Pays nobody; tokens leave only after a public 7-day wait.
+THE STOCK VAULT
+The $NOIR pool trades against a stock token instead of dollars. So its fees arrive as two things: stock tokens and $NOIR.
+Stock tokens are kept
+They go into the Stock Vault and stay there. Anyone can read the balance on chain.
+$NOIR is burned
+It goes to an address nobody can use, so it can never be sold again.
+Nothing is bought
+The fees already arrive as those two tokens. A quarter of each swap fee in this pool goes into this loop.
+IN THE STOCK VAULT
+BURNED
+WAITING IN THE POOL
+Planned for $NOIR, which has not launched. What runs today is on testnet, with tokens that have no value. The first trades were test trades by NOIRVE.
+Holding $NOIR gives no right to the Stock Vault, and burning tokens does not mean a price goes up. The owner can take stock tokens out after a public 30-day wait on chain. Not audited.
+Open the $NOIR test pool
+See it on testnet
+Keeps the stock tokens that $NOIR pool fees bring in. Pays nobody; tokens leave only after a public 30-day wait.`;
   const TR = {
     id: `// SIMULATOR · HARGA MASA LALU ASLI
 Coba di harga masa lalu
@@ -191,6 +207,22 @@ Fee swap per hari
 Masuk ke Vault per hari
 Nilainya setelah harga bergerak
 Menerima bagian protokol 5% dan mengembalikannya ke pool sebagai likuiditas. Tidak membayar siapa pun; token hanya keluar setelah masa tunggu publik 7 hari.
+VAULT SAHAM
+Pool $NOIR dipasangkan dengan token saham, bukan dolar. Jadi fee-nya datang dalam dua bentuk: token saham dan $NOIR.
+Token saham disimpan
+Masuk ke Vault Saham dan tetap di sana. Siapa pun bisa membaca saldonya di chain.
+$NOIR dibakar
+Dikirim ke alamat yang tidak bisa dipakai siapa pun, jadi tidak bisa dijual lagi.
+Tidak ada yang dibeli
+Fee-nya memang sudah datang sebagai dua token itu. Seperempat dari setiap fee swap di pool ini masuk ke alur ini.
+DI VAULT SAHAM
+DIBAKAR
+MENUNGGU DI POOL
+Direncanakan untuk $NOIR, yang belum diluncurkan. Yang berjalan sekarang ada di testnet, dengan token tanpa nilai. Trading pertamanya adalah trading uji coba oleh NOIRVE.
+Memegang $NOIR tidak memberi hak atas Vault Saham, dan membakar token tidak berarti harga naik. Pemilik bisa mengeluarkan token saham setelah masa tunggu 30 hari yang terlihat publik di chain. Belum diaudit.
+Buka pool uji $NOIR
+Lihat di testnet
+Menyimpan token saham dari fee pool $NOIR. Tidak membayar siapa pun; token hanya keluar setelah masa tunggu publik 30 hari.
 {1} hari
 {1} · {2} bin
 {1} · {2} bin (maksimal untuk bin step ini)
@@ -298,6 +330,22 @@ NOIRVE 保留每笔兑换手续费的 5%。金库的设计是把这部分作为�
 每日进入金库
 价格变动后的价值
 接收 5% 的协议份额，并作为流动性放回池子。不向任何人付款；代币只有在公开等待 7 天后才能离开。
+股票金库
+$NOIR 池子以股票代币而不是美元配对，所以手续费以两种形式到来：股票代币和 $NOIR。
+股票代币被保留
+它们进入股票金库并留在那里。任何人都可以在链上查看余额。
+$NOIR 被销毁
+它被发送到无人能使用的地址，因此再也无法出售。
+不买入任何东西
+手续费本来就以这两种代币到来。该池子每笔兑换手续费的四分之一进入这个循环。
+股票金库中
+已销毁
+在池子中等待
+这是为 $NOIR 规划的，$NOIR 尚未发行。目前只在测试网运行，代币没有价值。最初的交易是 NOIRVE 的测试交易。
+持有 $NOIR 不代表对股票金库拥有任何权利，销毁代币也不意味着价格上涨。所有者可在链上公开等待 30 天后取出股票代币。未审计。
+打开 $NOIR 测试池子
+在测试网查看
+保留 $NOIR 池子手续费带来的股票代币。不向任何人付款；代币只有在公开等待 30 天后才能离开。
 {1} 天
 {1} · {2} 个区间
 {1} · {2} 个区间（此 bin step 的上限）
@@ -405,6 +453,22 @@ VAULT が配置済み
 1日に Vault へ入る額
 価格変動後の価値
 プロトコル分の 5% を受け取り、流動性としてプールに戻します。誰にも支払わず、トークンは公開の7日間の待機後にのみ出せます。
+株式 VAULT
+$NOIR プールはドルではなく株式トークンと組になっています。そのため手数料は株式トークンと $NOIR の2つで届きます。
+株式トークンは保管
+株式 Vault に入り、そこに留まります。残高は誰でもチェーン上で確認できます。
+$NOIR は焼却
+誰も使えないアドレスへ送られるため、二度と売却できません。
+何も購入しない
+手数料は最初からその2つのトークンで届きます。このプールのスワップ手数料の4分の1がこの流れに入ります。
+株式 VAULT 内
+焼却済み
+プールで待機中
+$NOIR 向けの計画で、$NOIR はまだ公開されていません。現在はテストネットで、価値のないトークンで動いています。最初の取引は NOIRVE によるテスト取引です。
+$NOIR を保有しても株式 Vault への権利は生じず、焼却は価格上昇を意味しません。オーナーは、チェーン上で公開される30日間の待機後に株式トークンを引き出せます。未監査です。
+$NOIR テストプールを開く
+テストネットで見る
+$NOIR プールの手数料で入る株式トークンを保管します。誰にも支払わず、トークンは公開の30日間の待機後にのみ出せます。
 {1}日
 {1} · {2} ビン
 {1} · {2} ビン（この bin step の上限）
@@ -512,6 +576,22 @@ NOIRVE는 스왑 수수료의 5%를 가져갑니다. 볼트는 그 몫을 같은
 하루에 볼트로 가는 금액
 가격 변동 후 가치
 프로토콜 몫 5%를 받아 풀에 유동성으로 되돌립니다. 누구에게도 지급하지 않으며, 토큰은 공개된 7일 대기 후에만 나갈 수 있습니다.
+주식 볼트
+$NOIR 풀은 달러가 아니라 주식 토큰과 짝을 이룹니다. 그래서 수수료가 주식 토큰과 $NOIR, 두 가지로 들어옵니다.
+주식 토큰은 보관
+주식 볼트에 들어가 그대로 남습니다. 누구나 체인에서 잔액을 볼 수 있습니다.
+$NOIR는 소각
+아무도 쓸 수 없는 주소로 보내지므로 다시는 팔 수 없습니다.
+아무것도 사지 않음
+수수료는 원래 그 두 토큰으로 들어옵니다. 이 풀의 스왑 수수료 4분의 1이 이 흐름으로 갑니다.
+주식 볼트 보유량
+소각됨
+풀에서 대기 중
+아직 출시되지 않은 $NOIR를 위한 계획입니다. 지금은 테스트넷에서 가치 없는 토큰으로 작동합니다. 첫 거래는 NOIRVE의 테스트 거래였습니다.
+$NOIR를 보유해도 주식 볼트에 대한 권리는 없으며, 소각이 가격 상승을 뜻하지는 않습니다. 소유자는 체인에 공개되는 30일 대기 후 주식 토큰을 꺼낼 수 있습니다. 미감사.
+$NOIR 테스트 풀 열기
+테스트넷에서 보기
+$NOIR 풀 수수료로 들어온 주식 토큰을 보관합니다. 누구에게도 지급하지 않으며, 토큰은 공개된 30일 대기 후에만 나갈 수 있습니다.
 {1}일
 {1} · 빈 {2}개
 {1} · 빈 {2}개 (이 bin step의 최대치)
@@ -619,6 +699,22 @@ Comisiones de swap por día
 Al Vault por día
 Valor tras el movimiento del precio
 Recibe la parte del protocolo (5%) y la devuelve a los pools como liquidez. No paga a nadie; los tokens solo salen tras una espera pública de 7 días.
+EL VAULT DE ACCIONES
+El pool de $NOIR opera contra un token de acción en lugar de dólares. Por eso sus comisiones llegan en dos formas: tokens de acción y $NOIR.
+Los tokens de acción se guardan
+Van al Vault de acciones y se quedan ahí. Cualquiera puede leer el saldo en la cadena.
+$NOIR se quema
+Va a una dirección que nadie puede usar, así que no puede volver a venderse.
+No se compra nada
+Las comisiones ya llegan en esos dos tokens. Un cuarto de cada comisión de swap de este pool entra en este ciclo.
+EN EL VAULT DE ACCIONES
+QUEMADO
+EN ESPERA EN EL POOL
+Previsto para $NOIR, que aún no se ha lanzado. Lo que funciona hoy está en testnet, con tokens sin valor. Las primeras operaciones fueron pruebas de NOIRVE.
+Tener $NOIR no da derecho sobre el Vault de acciones, y quemar tokens no significa que suba un precio. El propietario puede sacar tokens de acción tras una espera pública de 30 días en la cadena. Sin auditar.
+Abrir el pool de prueba de $NOIR
+Verlo en testnet
+Guarda los tokens de acción que traen las comisiones del pool de $NOIR. No paga a nadie; los tokens solo salen tras una espera pública de 30 días.
 {1} días
 {1} · {2} bins
 {1} · {2} bins (máximo para este bin step)
@@ -726,6 +822,22 @@ Taxas de swap por dia
 Para o Vault por dia
 Valor após a mudança de preço
 Recebe a parte de 5% do protocolo e a devolve aos pools como liquidez. Não paga ninguém; tokens só saem após uma espera pública de 7 dias.
+O VAULT DE AÇÕES
+O pool de $NOIR negocia contra um token de ação em vez de dólares. Por isso as taxas chegam em duas formas: tokens de ação e $NOIR.
+Tokens de ação são guardados
+Vão para o Vault de ações e ficam lá. Qualquer pessoa pode ler o saldo na rede.
+$NOIR é queimado
+Vai para um endereço que ninguém pode usar, então nunca mais pode ser vendido.
+Nada é comprado
+As taxas já chegam nesses dois tokens. Um quarto de cada taxa de swap deste pool entra neste ciclo.
+NO VAULT DE AÇÕES
+QUEIMADO
+EM ESPERA NO POOL
+Planejado para o $NOIR, que ainda não foi lançado. O que funciona hoje está na testnet, com tokens sem valor. As primeiras negociações foram testes da NOIRVE.
+Ter $NOIR não dá direito ao Vault de ações, e queimar tokens não significa que um preço suba. O dono pode retirar tokens de ação após uma espera pública de 30 dias na rede. Não auditado.
+Abrir o pool de teste de $NOIR
+Ver na testnet
+Guarda os tokens de ação que as taxas do pool de $NOIR trazem. Não paga ninguém; tokens só saem após uma espera pública de 30 dias.
 {1} dias
 {1} · {2} bins
 {1} · {2} bins (máximo para este bin step)
@@ -833,6 +945,22 @@ NOIRVE оставляет себе 5% каждой комиссии за обм�
 В Хранилище в день
 Стоимость после изменения цены
 Получает долю протокола 5% и возвращает её в пулы как ликвидность. Никому не платит; токены выходят только после публичного 7-дневного ожидания.
+ХРАНИЛИЩЕ АКЦИЙ
+Пул $NOIR торгуется в паре с токеном акции, а не с долларом. Поэтому комиссии приходят в двух видах: токены акций и $NOIR.
+Токены акций сохраняются
+Они поступают в Хранилище акций и остаются там. Баланс в сети может посмотреть любой.
+$NOIR сжигается
+Он уходит на адрес, которым никто не может воспользоваться, и больше не может быть продан.
+Ничего не покупается
+Комиссии уже приходят в этих двух токенах. Четверть каждой комиссии за обмен в этом пуле идёт в этот цикл.
+В ХРАНИЛИЩЕ АКЦИЙ
+СОЖЖЕНО
+ОЖИДАЕТ В ПУЛЕ
+Запланировано для $NOIR, который ещё не запущен. Сейчас это работает в тестнете, с токенами без ценности. Первые сделки были тестовыми сделками NOIRVE.
+Владение $NOIR не даёт прав на Хранилище акций, а сжигание токенов не означает рост цены. Владелец может вывести токены акций после публичного 30-дневного ожидания в сети. Без аудита.
+Открыть тестовый пул $NOIR
+Посмотреть в тестнете
+Хранит токены акций, которые приносят комиссии пула $NOIR. Никому не платит; токены выходят только после публичного 30-дневного ожидания.
 {1} дн.
 {1} · бинов: {2}
 {1} · бинов: {2} (максимум для этого bin step)
@@ -940,6 +1068,22 @@ Günlük swap ücretleri
 Vault’a giden, günlük
 Fiyat değişiminden sonraki değer
 %5 protokol payını alır ve likidite olarak havuzlara geri koyar. Kimseye ödeme yapmaz; token’lar yalnızca herkese açık 7 günlük beklemeden sonra çıkar.
+HİSSE VAULT’U
+$NOIR havuzu dolar yerine bir hisse token’ı ile eşleşir. Bu yüzden ücretleri iki biçimde gelir: hisse token’ı ve $NOIR.
+Hisse token’ları saklanır
+Hisse Vault’una girer ve orada kalır. Bakiyeyi zincirde herkes görebilir.
+$NOIR yakılır
+Kimsenin kullanamayacağı bir adrese gider, bu yüzden bir daha satılamaz.
+Hiçbir şey satın alınmaz
+Ücretler zaten bu iki token olarak gelir. Bu havuzdaki her swap ücretinin dörtte biri bu döngüye girer.
+HİSSE VAULT’UNDA
+YAKILAN
+HAVUZDA BEKLEYEN
+Henüz çıkmamış olan $NOIR için planlandı. Bugün çalışan kısım testnet’te ve değeri olmayan token’larla. İlk işlemler NOIRVE’nin deneme işlemleriydi.
+$NOIR tutmak Hisse Vault’u üzerinde hak vermez ve token yakmak fiyatın yükseleceği anlamına gelmez. Sahip, zincirde herkese açık 30 günlük beklemeden sonra hisse token’larını çıkarabilir. Denetlenmedi.
+$NOIR deneme havuzunu aç
+Testnet’te gör
+$NOIR havuz ücretlerinin getirdiği hisse token’larını saklar. Kimseye ödeme yapmaz; token’lar yalnızca herkese açık 30 günlük beklemeden sonra çıkar.
 {1} gün
 {1} · {2} bin
 {1} · {2} bin (bu bin step için en fazla)
@@ -1047,6 +1191,22 @@ Phí swap mỗi ngày
 Vào Vault mỗi ngày
 Giá trị sau khi giá thay đổi
 Nhận 5% phần của giao thức và đưa trở lại pool dưới dạng thanh khoản. Không trả cho ai; token chỉ rời đi sau 7 ngày chờ công khai.
+VAULT CỔ PHIẾU
+Pool $NOIR được ghép với một token cổ phiếu thay vì đô la. Vì vậy phí đến dưới hai dạng: token cổ phiếu và $NOIR.
+Token cổ phiếu được giữ lại
+Chúng vào Vault cổ phiếu và ở lại đó. Ai cũng xem được số dư trên chuỗi.
+$NOIR bị đốt
+Nó được gửi đến địa chỉ không ai dùng được, nên không bao giờ bán lại được.
+Không mua gì cả
+Phí vốn đã đến dưới dạng hai token đó. Một phần tư mỗi khoản phí swap của pool này đi vào vòng lặp này.
+TRONG VAULT CỔ PHIẾU
+ĐÃ ĐỐT
+ĐANG CHỜ TRONG POOL
+Dự kiến cho $NOIR, hiện chưa ra mắt. Phần đang chạy hôm nay là trên testnet, với token không có giá trị. Các giao dịch đầu tiên là giao dịch thử của NOIRVE.
+Giữ $NOIR không cho quyền gì đối với Vault cổ phiếu, và đốt token không có nghĩa là giá sẽ tăng. Chủ sở hữu có thể rút token cổ phiếu sau 30 ngày chờ công khai trên chuỗi. Chưa kiểm toán.
+Mở pool thử $NOIR
+Xem trên testnet
+Giữ các token cổ phiếu do phí của pool $NOIR mang lại. Không trả cho ai; token chỉ rời đi sau 30 ngày chờ công khai.
 {1} ngày
 {1} · {2} bin
 {1} · {2} bin (tối đa cho bin step này)

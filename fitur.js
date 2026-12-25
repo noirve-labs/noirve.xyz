@@ -306,13 +306,14 @@ const C_ROLE = {
   router: 'What your wallet talks to: add and remove liquidity, swap, create pools. Approvals go to this address.',
   quoter: 'Read-only. Finds the best route and quotes a swap before you send it.',
   vault: 'Receives the 5% protocol share and puts it back into the pools as liquidity. Pays nobody; tokens leave only after a public 7-day wait.',
+  stockVault: 'Keeps the stock tokens that $NOIR pool fees bring in. Pays nobody; tokens leave only after a public 30-day wait.',
   lens: 'Read-only. NOIRVE\'s own helper: lists pools, bins around the price and a wallet\'s position in one call.',
 };
 function vContracts() {
   const live = isLive(), cfg = live ? LIVE.info().cfg : null;
   const ex = (a) => cfg && cfg.explorer ? `<a href="${cfg.explorer.replace(/\/$/, '')}/address/${a}" target="_blank" rel="noopener">explorer ↗</a>` : '';
   const row = (name, role, addr) => `<tr><td><b>${name}</b><small>${esc(role)}</small></td><td>${addr ? `<code class="ca">${addr}</code> <button class="pill" data-cp="${addr}">copy</button> ${ex(addr)}` : '<span class="tag">IN DEVELOPMENT</span>'}</td></tr>`;
-  const core = ['factory', 'router', 'quoter', 'lens', 'vault'].map(k => row(k[0].toUpperCase() + k.slice(1), C_ROLE[k], cfg && cfg.contracts[k]));
+  const core = ['factory', 'router', 'quoter', 'lens', 'vault', 'stockVault'].map(k => row(k === 'stockVault' ? 'Stock Vault' : k[0].toUpperCase() + k.slice(1), C_ROLE[k], cfg && cfg.contracts[k]));
   const toks = cfg ? cfg.tokens.map(t => row(t.symbol, `${t.name} · ${t.decimals} decimals${cfg.chainId === 31337 ? ' · local dev token, no value' : ''}`, t.address)) : [];
   V.innerHTML = `<div class="ph"><div><div class="k">// CONTRACTS · ${modeName()}</div><h1>Contracts</h1><p>Every NOIRVE contract and what it does. Before you approve anything in your wallet, check that the address it shows is on this list.</p></div></div>
 <div class="panel"><table class="ct"><thead><tr><th>CONTRACT</th><th>ADDRESS</th></tr></thead><tbody>${core.join('')}

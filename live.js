@@ -87,7 +87,7 @@
       lens.findPosition(info.pair, viewer || user, RADIUS),
     ]);
     const P = { x: tx.symbol, y: ty.symbol, bs, act, bins: {}, va: 0, tLast: Date.now(), idRef: act, swaps: 0, vol: 0, fees: 0,
-      live: true, dm: Math.pow(10, tx.decimals - ty.decimals), pair: info.pair, tokenX: tx, tokenY: ty, baseFee: Number(info.baseFee), varFee: Number(info.variableFee), mine: [] };
+      live: true, dm: Math.pow(10, tx.decimals - ty.decimals), pair: info.pair, tokenX: tx, tokenY: ty, baseFee: Number(info.baseFee), varFee: Number(info.variableFee), share: Number(info.protocolShare) / 100, mine: [] };
     for (const b of bins) {
       const x = raw2n(b.reserveX, tx.decimals), y = raw2n(b.reserveY, ty.decimals);
       if (x > 0 || y > 0) P.bins[Number(b.id)] = { x, y, S: Number(b.totalSupply), u: 0, uf: 0 };

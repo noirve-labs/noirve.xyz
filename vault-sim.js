@@ -158,10 +158,14 @@ function vaultPut(P, w = 5) {
 }
 
 function vVault() {
-  const live = !!window.LIVE, cfg = live && LIVE.info ? LIVE.info().cfg : null, va = cfg && cfg.contracts.vault;
+  const live = !!window.LIVE, cfg = live && LIVE.info ? LIVE.info().cfg : null, va = cfg && cfg.contracts.vault, sv = cfg && cfg.contracts.stockVault && cfg.noir;
   V.innerHTML = `<div class="ph"><div><div class="k">// VAULT · IN DEVELOPMENT</div><h1>Every trade leaves something behind</h1><p>NOIRVE keeps 5% of each swap fee. The Vault is built to put that share back into the same pools as liquidity, so the pools get deeper as people trade.</p></div><span class="tag g" style="white-space:nowrap">TESTNET ONLY · NOT AUDITED</span></div>
 <div class="vflow">${[['A swap pays a fee', '95% goes to the people providing liquidity. 5% goes to the Vault.'], ['The Vault collects it', 'It arrives as the two tokens of that pool: the stock token and USDG or ETH.'], ['It goes back as liquidity', 'Stock tokens into the bins above the price, the other token into the bins below. Nothing is bought or sold.'], ['The pool gets deeper', 'Bigger trades fit with less price impact, and the Vault’s bins earn fees too.']].map(([h, d], i) => `<div class="panel"><i>${i + 1}</i><b>${h}</b><p>${d}</p></div>`).join('')}</div>
 ${va ? `<div class="panel" style="margin-top:14px;padding:18px"><div class="kv"><span>CONTRACT</span><b><a href="${cfg.explorer}/address/${va}" target="_blank" rel="noopener"><code class="ca">${va}</code></a></b></div><div id="vl"></div></div>` : live ? `<div class="panel fnote" style="margin-top:14px"><span>The Vault contract is not on this network yet.</span> <a href="app.html?chain=sim#/vault">Try the loop in the simulator</a></div>` : `<div class="panel" style="margin-top:14px;padding:18px" id="vt"></div>`}
+<div class="panel" style="margin-top:14px;padding:18px"><div class="k" style="color:var(--ink)">THE STOCK VAULT</div><p style="max-width:760px;line-height:1.7;margin:10px 0 16px">The $NOIR pool trades against a stock token instead of dollars. So its fees arrive as two things: stock tokens and $NOIR.</p>
+<div class="vflow v3">${[['Stock tokens are kept', 'They go into the Stock Vault and stay there. Anyone can read the balance on chain.'], ['$NOIR is burned', 'It goes to an address nobody can use, so it can never be sold again.'], ['Nothing is bought', 'The fees already arrive as those two tokens. A quarter of each swap fee in this pool goes into this loop.']].map(([h, d]) => `<div class="panel"><b>${h}</b><p>${d}</p></div>`).join('')}</div>
+<div id="sv" style="margin-top:14px">${sv ? '…' : '<a class="btn" style="display:inline-block" href="app.html?chain=testnet#/vault">See it on testnet</a>'}</div>
+<p class="small">Planned for $NOIR, which has not launched. What runs today is on testnet, with tokens that have no value. The first trades were test trades by NOIRVE.</p><p class="small">Holding $NOIR gives no right to the Stock Vault, and burning tokens does not mean a price goes up. The owner can take stock tokens out after a public 30-day wait on chain. Not audited.</p></div>
 <div class="pg" style="margin-top:14px"><div class="panel" style="padding:18px"><div class="k" style="color:var(--ink)">HOW MUCH WOULD THAT BE?</div>
 <label class="l" for="c_v">Trading volume per day · <span id="c_vn"></span></label><input class="rng" type="range" id="c_v" min="3" max="8" step="0.1" value="5">
 <label class="l" for="c_f">Average swap fee · <span id="c_fn"></span></label><input class="rng" type="range" id="c_f" min="0.02" max="1" step="0.02" value="0.2">
@@ -172,13 +176,20 @@ ${va ? `<div class="panel" style="margin-top:14px;padding:18px"><div class="kv">
 <p class="small">The Vault can lose value. Stock tokens can fall, and a pool position can end up worth less than the tokens put in. The owner is trusted to run it: until that is a multisig, one key controls it.</p></div></div>`;
   if (va) (async () => { // read straight from the chain: fees still in each pool, and what the Vault has placed
     const E = window.ethers, pr = new E.JsonRpcProvider(cfg.rpc, undefined, { staticNetwork: true }), lens = new E.Contract(cfg.contracts.lens, ['function findPosition(address,address,uint24) view returns (tuple(uint24 id,uint256 shares,uint256 amountX,uint256 amountY)[] position,uint256 totalX,uint256 totalY)'], pr);
-    const rows = await Promise.all(Object.values(S.pools).filter(P => P.pair).map(async P => {
+    const rows = await Promise.all(Object.values(S.pools).filter(P => P.pair && !(sv && P.pair.toLowerCase() === cfg.noir.pair.toLowerCase())).map(async P => {
       const f = await new E.Contract(P.pair, ['function getProtocolFees() view returns (uint128,uint128)'], pr).getProtocolFees(), q = await lens.findPosition(P.pair, va, 60);
       const v = (x, y) => toUsd(Number(E.formatUnits(x, P.tokenX.decimals)) * pOf(P, P.act) + Number(E.formatUnits(y, P.tokenY.decimals)), P); return [P, v(f[0], f[1]), v(q.totalX, q.totalY)];
     }));
     const el = $('#vl'); if (!el) return; el.innerHTML = `<table style="margin-top:12px"><thead><tr><th>POOL</th><th>WAITING</th><th>PLACED BY THE VAULT</th></tr></thead><tbody>${rows.map(([P, a, b]) => `<tr class="row" data-id="${pid(P)}"><td><b>${P.x} / ${P.y}</b></td><td>${usd(a)}</td><td>${usd(b)}</td></tr>`).join('')}</tbody></table>`;
     $$('#vl tr.row').forEach(r => r.onclick = () => location.hash = '#/pool/' + r.dataset.id); i18(el);
   })().catch(() => { const el = $('#vl'); if (el) el.textContent = 'The chain did not answer. Open this page again in a minute.' });
+  if (sv) (async () => {
+    const E = window.ethers, pr = new E.JsonRpcProvider(cfg.rpc, undefined, { staticNetwork: true }), P = Object.values(S.pools).find(p => p.pair && p.pair.toLowerCase() === cfg.noir.pair.toLowerCase());
+    const bal = (t, a) => new E.Contract(t, ['function balanceOf(address) view returns (uint256)'], pr).balanceOf(a), n = (x, t) => Number(E.formatUnits(x, t.decimals)), noirX = P.tokenX.address.toLowerCase() === cfg.noir.token.toLowerCase(), N = noirX ? P.tokenX : P.tokenY, T = noirX ? P.tokenY : P.tokenX;
+    const [held, burned, f] = await Promise.all([bal(T.address, cfg.contracts.stockVault), bal(N.address, '0x000000000000000000000000000000000000dEaD'), new E.Contract(P.pair, ['function getProtocolFees() view returns (uint128,uint128)'], pr).getProtocolFees()]);
+    const el = $('#sv'); if (!el) return; const q = v => v >= 1000 ? rnd(v, 0) : v >= 1 ? rnd(v, 2) : v.toFixed(4), ex = (t, a) => `${cfg.explorer}/token/${t}?a=${a}`;
+    el.innerHTML = `<div class="mini" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr))">${[['IN THE STOCK VAULT', `${q(n(held, T))} ${T.symbol}`, `<a href="${cfg.explorer}/address/${cfg.contracts.stockVault}" target="_blank" rel="noopener">${cfg.contracts.stockVault.slice(0, 8)}…${cfg.contracts.stockVault.slice(-6)} ↗</a>`], ['BURNED', `${q(n(burned, N))} ${N.symbol}`, `<a href="${cfg.explorer}/address/0x000000000000000000000000000000000000dEaD" target="_blank" rel="noopener">0x0000…00dEaD ↗</a>`], ['WAITING IN THE POOL', `${q(Math.max(0, n(f[noirX ? 1 : 0], T)))} ${T.symbol}`, `${q(n(f[noirX ? 0 : 1], N))} ${N.symbol}`]].map(([k, b, s]) => `<div><div class="k">${k}</div><b>${b}</b><small>${s}</small></div>`).join('')}</div><div class="bar" style="margin:14px 0 0"><a class="btn" style="display:inline-block" href="#/pool/${pid(P)}">Open the $NOIR test pool</a></div>`; i18(el);
+  })().catch(() => { const el = $('#sv'); if (el) el.textContent = 'The chain did not answer. Open this page again in a minute.' });
   if (!live) {
     const pools = () => Object.values(S.pools).filter(P => isStock(P.x));
     const draw = () => {
@@ -209,8 +220,8 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .mini>div>.k{border:0;padding:0;background:none}
 .simck{display:flex;gap:9px;align-items:center;margin-top:16px;font-size:11.5px;cursor:pointer}.simck input{accent-color:var(--ink);width:16px;height:16px}
 .simsay{font-size:14px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 26px;margin-bottom:14px}tr.cur{background:var(--pan2)}.inp select{font-size:12px}
-.vflow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.vflow>div{padding:18px}.vflow i{font:700 22px 'Unbounded',sans-serif;color:var(--gold);display:block;margin-bottom:12px}.vflow b{font:700 13px/1.4 'Unbounded',sans-serif}.vflow p{color:var(--dim);line-height:1.65;margin-top:8px;font-size:12px}
+.vflow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.vflow.v3{grid-template-columns:repeat(3,1fr)}.vflow>div{padding:18px}.vflow i{font:700 22px 'Unbounded',sans-serif;color:var(--gold);display:block;margin-bottom:12px}.vflow b{font:700 13px/1.4 'Unbounded',sans-serif}.vflow p{color:var(--dim);line-height:1.65;margin-top:8px;font-size:12px}
 .vr th{letter-spacing:0;font-size:12px;color:var(--ink);font-weight:600;padding:10px 10px 10px 0;vertical-align:top}.vr td{white-space:normal;text-align:left;padding:10px 0;color:var(--dim);line-height:1.6}
 #view button:focus-visible,#view input:focus-visible,#view select:focus-visible,#view a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-@media(max-width:900px){.simpg{grid-template-columns:1fr}.simpg>.side{order:-1}.vflow{grid-template-columns:1fr 1fr}}@media(max-width:520px){.vflow{grid-template-columns:1fr}}
+@media(max-width:900px){.simpg{grid-template-columns:1fr}.simpg>.side{order:-1}.vflow{grid-template-columns:1fr 1fr}}@media(max-width:620px){.vflow,.vflow.v3{grid-template-columns:1fr}}
 </style>`);

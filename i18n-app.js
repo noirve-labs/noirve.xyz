@@ -615,6 +615,7 @@
   const tr = L[lang];
   if (!tr) return;
   if (window.NVX) { Object.assign(T, NVX.T); P.push(...NVX.P); Object.assign(tr, NVX.L[lang]); } // i18n-sim.js
+  if (tr.p_baseproto) { tr.p_baseproto2 = tr.p_baseproto.replace(/(%?)5(%?)(?!.*5%?)/, '$1{2}$2'); P.push([/^base ([\d.]+%), (\d+)% to protocol$/, 'p_baseproto2']); }
 
   const norm = s => s.replace(/\s+/g, ' ').trim();
   const textMap = new Map(), blockMap = new Map();
