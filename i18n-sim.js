@@ -115,7 +115,11 @@ See it on testnet
 Keeps the stock tokens that $NOIR pool fees bring in. Pays nobody; tokens leave only after a public 30-day wait.
 TEST TOKENS
 These tokens have no value. Each click is one transaction that you approve in your wallet. Gas is paid in testnet ETH.
-Get testnet ETH from the Robinhood Chain faucet ↗`;
+Get testnet ETH from the Robinhood Chain faucet ↗
+Collect the waiting fees
+Anyone can press this. You only pay the gas. The contract sends the stock tokens to the Stock Vault and burns the $NOIR. None of it goes to you.
+Collecting fees…
+Collected. The numbers are updated.`;
   const TR = {
     id: `// SIMULATOR · HARGA MASA LALU ASLI
 Coba di harga masa lalu
@@ -229,6 +233,10 @@ Menyimpan token saham dari fee pool $NOIR. Tidak membayar siapa pun; token hanya
 TOKEN UJI
 Token ini tidak bernilai. Setiap klik adalah satu transaksi yang kamu setujui di dompetmu. Gas dibayar dengan ETH testnet.
 Ambil ETH testnet dari faucet Robinhood Chain ↗
+Kumpulkan fee yang menunggu
+Siapa pun boleh menekan ini. Kamu hanya membayar gas. Kontrak mengirim token saham ke Vault Saham dan membakar $NOIR. Tidak ada yang masuk ke kamu.
+Mengumpulkan fee…
+Terkumpul. Angkanya sudah diperbarui.
 {1} hari
 {1} · {2} bin
 {1} · {2} bin (maksimal untuk bin step ini)
@@ -357,6 +365,10 @@ $NOIR 被销毁
 测试代币
 这些代币没有价值。每次点击都是一笔需要你在钱包中批准的交易。Gas 用测试网 ETH 支付。
 从 Robinhood Chain 水龙头领取测试网 ETH ↗
+收取等待中的手续费
+任何人都可以点击，你只需支付 gas。合约会把股票代币送入股票金库并销毁 $NOIR。你不会得到其中任何部分。
+正在收取手续费…
+已收取，数字已更新。
 {1} 天
 {1} · {2} 个区间
 {1} · {2} 个区间（此 bin step 的上限）
@@ -485,6 +497,10 @@ $NOIR プールの手数料で入る株式トークンを保管します。誰�
 テストトークン
 これらのトークンに価値はありません。クリックごとに、ウォレットで承認するトランザクションが1件発生します。ガス代はテストネットの ETH で支払います。
 Robinhood Chain のフォーセットでテストネット ETH を受け取る ↗
+待機中の手数料を回収する
+誰でも押せます。支払うのはガス代だけです。コントラクトは株式トークンを株式 Vault に送り、$NOIR をバーンします。あなたには何も入りません。
+手数料を回収中…
+回収しました。数字は更新済みです。
 {1}日
 {1} · {2} ビン
 {1} · {2} ビン（この bin step の上限）
@@ -613,6 +629,10 @@ $NOIR 풀 수수료로 들어온 주식 토큰을 보관합니다. 누구에게�
 테스트 토큰
 이 토큰은 가치가 없습니다. 클릭할 때마다 지갑에서 승인하는 트랜잭션이 하나씩 생깁니다. 가스는 테스트넷 ETH로 냅니다.
 Robinhood Chain 포셋에서 테스트넷 ETH 받기 ↗
+대기 중인 수수료 모으기
+누구나 누를 수 있습니다. 가스만 내면 됩니다. 컨트랙트가 주식 토큰은 주식 볼트로 보내고 $NOIR는 소각합니다. 당신에게 가는 것은 없습니다.
+수수료를 모으는 중…
+모았습니다. 숫자가 업데이트되었습니다.
 {1}일
 {1} · 빈 {2}개
 {1} · 빈 {2}개 (이 bin step의 최대치)
@@ -741,6 +761,10 @@ Guarda los tokens de acción que traen las comisiones del pool de $NOIR. No paga
 TOKENS DE PRUEBA
 Estos tokens no tienen valor. Cada clic es una transacción que apruebas en tu wallet. El gas se paga con ETH de testnet.
 Consigue ETH de testnet en el faucet de Robinhood Chain ↗
+Recoger las comisiones pendientes
+Cualquiera puede pulsarlo. Solo pagas el gas. El contrato envía los tokens de acciones al Vault de acciones y quema los $NOIR. Nada de eso va a ti.
+Recogiendo comisiones…
+Recogidas. Las cifras están actualizadas.
 {1} días
 {1} · {2} bins
 {1} · {2} bins (máximo para este bin step)
@@ -869,6 +893,10 @@ Guarda os tokens de ação que as taxas do pool de $NOIR trazem. Não paga ningu
 TOKENS DE TESTE
 Estes tokens não têm valor. Cada clique é uma transação que você aprova na sua carteira. O gas é pago em ETH de testnet.
 Pegue ETH de testnet no faucet da Robinhood Chain ↗
+Coletar as taxas pendentes
+Qualquer pessoa pode clicar. Você só paga o gas. O contrato envia os tokens de ações ao Vault de ações e queima os $NOIR. Nada disso vai para você.
+Coletando taxas…
+Coletadas. Os números foram atualizados.
 {1} dias
 {1} · {2} bins
 {1} · {2} bins (máximo para este bin step)
@@ -997,6 +1025,10 @@ $NOIR сжигается
 ТЕСТОВЫЕ ТОКЕНЫ
 Эти токены ничего не стоят. Каждый клик — одна транзакция, которую вы одобряете в кошельке. Газ оплачивается в ETH тестнета.
 Получить ETH тестнета в кране Robinhood Chain ↗
+Собрать ожидающие комиссии
+Нажать может любой. Вы платите только за газ. Контракт отправляет токены акций в Хранилище акций и сжигает $NOIR. Вам из этого ничего не достаётся.
+Сбор комиссий…
+Собрано. Цифры обновлены.
 {1} дн.
 {1} · бинов: {2}
 {1} · бинов: {2} (максимум для этого bin step)
@@ -1125,6 +1157,10 @@ $NOIR havuz ücretlerinin getirdiği hisse token’larını saklar. Kimseye öde
 TEST TOKENLERİ
 Bu tokenlerin değeri yoktur. Her tıklama, cüzdanınızda onayladığınız bir işlemdir. Gas, testnet ETH ile ödenir.
 Robinhood Chain faucet’inden testnet ETH alın ↗
+Bekleyen ücretleri topla
+Bunu herkes yapabilir. Yalnızca gas ödersiniz. Kontrat hisse tokenlerini Hisse Vault’una gönderir ve $NOIR’ı yakar. Bunların hiçbiri size gelmez.
+Ücretler toplanıyor…
+Toplandı. Rakamlar güncellendi.
 {1} gün
 {1} · {2} bin
 {1} · {2} bin (bu bin step için en fazla)
@@ -1253,6 +1289,10 @@ Giữ các token cổ phiếu do phí của pool $NOIR mang lại. Không trả 
 TOKEN THỬ
 Các token này không có giá trị. Mỗi lần bấm là một giao dịch bạn duyệt trong ví. Gas trả bằng ETH testnet.
 Nhận ETH testnet từ faucet của Robinhood Chain ↗
+Thu phí đang chờ
+Ai cũng có thể bấm. Bạn chỉ trả gas. Hợp đồng gửi token cổ phiếu vào Vault cổ phiếu và đốt $NOIR. Bạn không nhận được phần nào.
+Đang thu phí…
+Đã thu. Các con số đã được cập nhật.
 {1} ngày
 {1} · {2} bin
 {1} · {2} bin (tối đa cho bin step này)

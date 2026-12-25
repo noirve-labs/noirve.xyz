@@ -321,6 +321,12 @@
     rerender();
     toast(`${amount.toLocaleString('en-US')} ${sym} added to your wallet.`);
   });
+  // Anyone may call collect: the Vault contract decides where the tokens go, not the caller.
+  LIVE.collect = () => run('Collecting fees', async () => {
+    await (await new E.Contract(cfg.contracts.vault, ['function collect(address)'], signer).collect(cfg.noir.pair)).wait();
+    rerender();
+    toast('Collected. The numbers are updated.');
+  });
   function testPanel() {
     if (MODE !== 'testnet' || document.getElementById('tt')) return;
     const el = document.createElement('div');

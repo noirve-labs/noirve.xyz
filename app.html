@@ -147,12 +147,12 @@ document.querySelector('.banner').innerHTML=T('app.banner');document.querySelect
 ['pools','sim','vault','create','portfolio','agent','pnl','contracts','forum','docs'].forEach(r=>{const a=document.querySelector('nav.main [data-r="'+r+'"]');if(a)a.textContent=T('app.'+r)});
 document.getElementById('cw').textContent=T('app.cw');})();
 </script>
-<script src="i18n-sim.js?v=4"></script>
+<script src="i18n-sim.js?v=5"></script>
 <script src="i18n-app.js?v=8"></script>
-<script src="live.js?v=8"></script>
+<script src="live.js?v=9"></script>
 <script src="fitur.js?v=9"></script>
 <script src="forum.js?v=2"></script>
-<script src="vault-sim.js?v=7"></script>
+<script src="vault-sim.js?v=8"></script>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2400)};
