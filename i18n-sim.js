@@ -3,7 +3,7 @@
 (function () {
   const RE = [/^(\d+) days$/, /^(±[\d.]+%) · (\d+) bins$/, /^(±[\d.]+%) · (\d+) bins \(most this bin step allows\)$/, /^(\d+) bin fills$/, /^includes (\$[\d.,]+) to move$/, /^(\d+) moves$/,
     /^((?!SAMPLE)[A-Z]{2,6}) PRICE$/, /^([A-Z]+ \/ USDG) · (\S+) to (\S+)$/, /^(.+ UTC) · pool (\$[\d.,]+) · hold (\$[\d.,]+)$/, /^([\d.]+%) · fee ([\d.]+%)$/,
-    /^Live prices, loaded (\d\d:\d\d) UTC$/, /^Saved prices, up to (\S+) UTC$/, /^Put into pools after (\d+) days$/, /^(.+) is now liquidity in the pools\.$/];
+    /^Live prices, loaded (\d\d:\d\d) UTC$/, /^Saved prices, up to (\S+) UTC$/, /^Put into pools after (\d+) days$/, /^(.+) is now liquidity in the pools\.$/, /^Get ([\d,]+ t[A-Z]+)$/, /^([\d,]+ t[A-Z]+) added to your wallet\.$/];
   const EN = `// SIMULATOR · REAL PAST PRICES
 Try it on the past
 Pick a stock token, a shape and a range, and see what that position would have done on real Robinhood Chain prices. No wallet, no money.
@@ -112,7 +112,10 @@ Planned for $NOIR, which has not launched. What runs today is on testnet, with t
 Holding $NOIR gives no right to the Stock Vault, and burning tokens does not mean a price goes up. The owner can take stock tokens out after a public 30-day wait on chain. Not audited.
 Open the $NOIR test pool
 See it on testnet
-Keeps the stock tokens that $NOIR pool fees bring in. Pays nobody; tokens leave only after a public 30-day wait.`;
+Keeps the stock tokens that $NOIR pool fees bring in. Pays nobody; tokens leave only after a public 30-day wait.
+TEST TOKENS
+These tokens have no value. Each click is one transaction that you approve in your wallet. Gas is paid in testnet ETH.
+Get testnet ETH from the Robinhood Chain faucet ↗`;
   const TR = {
     id: `// SIMULATOR · HARGA MASA LALU ASLI
 Coba di harga masa lalu
@@ -223,6 +226,9 @@ Memegang $NOIR tidak memberi hak atas Vault Saham, dan membakar token tidak bera
 Buka pool uji $NOIR
 Lihat di testnet
 Menyimpan token saham dari fee pool $NOIR. Tidak membayar siapa pun; token hanya keluar setelah masa tunggu publik 30 hari.
+TOKEN UJI
+Token ini tidak bernilai. Setiap klik adalah satu transaksi yang kamu setujui di dompetmu. Gas dibayar dengan ETH testnet.
+Ambil ETH testnet dari faucet Robinhood Chain ↗
 {1} hari
 {1} · {2} bin
 {1} · {2} bin (maksimal untuk bin step ini)
@@ -236,7 +242,9 @@ HARGA {1}
 Harga langsung, dimuat {1} UTC
 Harga tersimpan, sampai {1} UTC
 Masuk ke pool setelah {1} hari
-{1} sekarang jadi likuiditas di pool.`,
+{1} sekarang jadi likuiditas di pool.
+Ambil {1}
+{1} masuk ke dompetmu.`,
     zh: `// 模拟器 · 真实历史价格
 用过去的行情试一试
 选择一个股票代币、形状和范围，看看该仓位在 Robinhood Chain 真实价格下会怎样。无需钱包，无需资金。
@@ -346,6 +354,9 @@ $NOIR 被销毁
 打开 $NOIR 测试池子
 在测试网查看
 保留 $NOIR 池子手续费带来的股票代币。不向任何人付款；代币只有在公开等待 30 天后才能离开。
+测试代币
+这些代币没有价值。每次点击都是一笔需要你在钱包中批准的交易。Gas 用测试网 ETH 支付。
+从 Robinhood Chain 水龙头领取测试网 ETH ↗
 {1} 天
 {1} · {2} 个区间
 {1} · {2} 个区间（此 bin step 的上限）
@@ -359,7 +370,9 @@ $NOIR 被销毁
 实时价格，加载于 {1} UTC
 已保存的价格，截至 {1} UTC
 {1} 天后放入池子
-{1} 现已成为池子中的流动性。`,
+{1} 现已成为池子中的流动性。
+领取 {1}
+{1} 已存入你的钱包。`,
     ja: `// シミュレーター · 実際の過去価格
 過去の相場で試す
 株式トークン、シェイプ、レンジを選ぶと、Robinhood Chain の実際の価格でそのポジションがどうなったかが分かります。ウォレットもお金も不要です。
@@ -469,6 +482,9 @@ $NOIR を保有しても株式 Vault への権利は生じず、焼却は価格�
 $NOIR テストプールを開く
 テストネットで見る
 $NOIR プールの手数料で入る株式トークンを保管します。誰にも支払わず、トークンは公開の30日間の待機後にのみ出せます。
+テストトークン
+これらのトークンに価値はありません。クリックごとに、ウォレットで承認するトランザクションが1件発生します。ガス代はテストネットの ETH で支払います。
+Robinhood Chain のフォーセットでテストネット ETH を受け取る ↗
 {1}日
 {1} · {2} ビン
 {1} · {2} ビン（この bin step の上限）
@@ -482,7 +498,9 @@ $NOIR プールの手数料で入る株式トークンを保管します。誰�
 最新価格、{1} UTC 取得
 保存済みの価格、{1} UTC まで
 {1}日後にプールへ入った額
-{1} がプールの流動性になりました。`,
+{1} がプールの流動性になりました。
+{1} を受け取る
+{1} がウォレットに入りました。`,
     ko: `// 시뮬레이터 · 실제 과거 가격
 과거 시세로 시험해 보기
 주식 토큰, 셰이프, 범위를 고르면 실제 Robinhood Chain 가격에서 그 포지션이 어떻게 됐을지 보여줍니다. 지갑도 돈도 필요 없습니다.
@@ -592,6 +610,9 @@ $NOIR를 보유해도 주식 볼트에 대한 권리는 없으며, 소각이 가
 $NOIR 테스트 풀 열기
 테스트넷에서 보기
 $NOIR 풀 수수료로 들어온 주식 토큰을 보관합니다. 누구에게도 지급하지 않으며, 토큰은 공개된 30일 대기 후에만 나갈 수 있습니다.
+테스트 토큰
+이 토큰은 가치가 없습니다. 클릭할 때마다 지갑에서 승인하는 트랜잭션이 하나씩 생깁니다. 가스는 테스트넷 ETH로 냅니다.
+Robinhood Chain 포셋에서 테스트넷 ETH 받기 ↗
 {1}일
 {1} · 빈 {2}개
 {1} · 빈 {2}개 (이 bin step의 최대치)
@@ -605,7 +626,9 @@ $NOIR 풀 수수료로 들어온 주식 토큰을 보관합니다. 누구에게�
 실시간 가격, {1} UTC에 불러옴
 저장된 가격, {1} UTC까지
 {1}일 후 풀에 넣은 금액
-{1}이(가) 이제 풀의 유동성입니다.`,
+{1}이(가) 이제 풀의 유동성입니다.
+{1} 받기
+{1}이(가) 지갑에 들어왔습니다.`,
     es: `// SIMULADOR · PRECIOS PASADOS REALES
 Pruébalo con el pasado
 Elige un token de acción, una forma y un rango, y mira qué habría hecho esa posición con precios reales de Robinhood Chain. Sin wallet y sin dinero.
@@ -715,6 +738,9 @@ Tener $NOIR no da derecho sobre el Vault de acciones, y quemar tokens no signifi
 Abrir el pool de prueba de $NOIR
 Verlo en testnet
 Guarda los tokens de acción que traen las comisiones del pool de $NOIR. No paga a nadie; los tokens solo salen tras una espera pública de 30 días.
+TOKENS DE PRUEBA
+Estos tokens no tienen valor. Cada clic es una transacción que apruebas en tu wallet. El gas se paga con ETH de testnet.
+Consigue ETH de testnet en el faucet de Robinhood Chain ↗
 {1} días
 {1} · {2} bins
 {1} · {2} bins (máximo para este bin step)
@@ -728,7 +754,9 @@ PRECIO DE {1}
 Precios en vivo, cargados a las {1} UTC
 Precios guardados, hasta {1} UTC
 Puesto en los pools tras {1} días
-{1} ya es liquidez en los pools.`,
+{1} ya es liquidez en los pools.
+Obtener {1}
+{1} ya está en tu wallet.`,
     pt: `// SIMULADOR · PREÇOS PASSADOS REAIS
 Teste no passado
 Escolha um token de ação, um formato e um intervalo e veja o que essa posição teria feito com preços reais da Robinhood Chain. Sem carteira e sem dinheiro.
@@ -838,6 +866,9 @@ Ter $NOIR não dá direito ao Vault de ações, e queimar tokens não significa 
 Abrir o pool de teste de $NOIR
 Ver na testnet
 Guarda os tokens de ação que as taxas do pool de $NOIR trazem. Não paga ninguém; tokens só saem após uma espera pública de 30 dias.
+TOKENS DE TESTE
+Estes tokens não têm valor. Cada clique é uma transação que você aprova na sua carteira. O gas é pago em ETH de testnet.
+Pegue ETH de testnet no faucet da Robinhood Chain ↗
 {1} dias
 {1} · {2} bins
 {1} · {2} bins (máximo para este bin step)
@@ -851,7 +882,9 @@ PREÇO DE {1}
 Preços ao vivo, carregados às {1} UTC
 Preços salvos, até {1} UTC
 Colocado nos pools após {1} dias
-{1} agora é liquidez nos pools.`,
+{1} agora é liquidez nos pools.
+Pegar {1}
+{1} já está na sua carteira.`,
     ru: `// СИМУЛЯТОР · РЕАЛЬНЫЕ ПРОШЛЫЕ ЦЕНЫ
 Проверьте на прошлом
 Выберите токен акции, форму и диапазон и посмотрите, что стало бы с такой позицией при реальных ценах Robinhood Chain. Без кошелька и без денег.
@@ -961,6 +994,9 @@ $NOIR сжигается
 Открыть тестовый пул $NOIR
 Посмотреть в тестнете
 Хранит токены акций, которые приносят комиссии пула $NOIR. Никому не платит; токены выходят только после публичного 30-дневного ожидания.
+ТЕСТОВЫЕ ТОКЕНЫ
+Эти токены ничего не стоят. Каждый клик — одна транзакция, которую вы одобряете в кошельке. Газ оплачивается в ETH тестнета.
+Получить ETH тестнета в кране Robinhood Chain ↗
 {1} дн.
 {1} · бинов: {2}
 {1} · бинов: {2} (максимум для этого bin step)
@@ -974,7 +1010,9 @@ $NOIR сжигается
 Свежие цены, загружены в {1} UTC
 Сохранённые цены, до {1} UTC
 Внесено в пулы за {1} дн.
-{1} теперь ликвидность в пулах.`,
+{1} теперь ликвидность в пулах.
+Получить {1}
+{1} в вашем кошельке.`,
     tr: `// SİMÜLATÖR · GERÇEK GEÇMİŞ FİYATLAR
 Geçmişte deneyin
 Bir hisse token’ı, şekil ve aralık seçin; o pozisyonun gerçek Robinhood Chain fiyatlarında ne yapacağını görün. Cüzdan yok, para yok.
@@ -1084,6 +1122,9 @@ $NOIR tutmak Hisse Vault’u üzerinde hak vermez ve token yakmak fiyatın yüks
 $NOIR deneme havuzunu aç
 Testnet’te gör
 $NOIR havuz ücretlerinin getirdiği hisse token’larını saklar. Kimseye ödeme yapmaz; token’lar yalnızca herkese açık 30 günlük beklemeden sonra çıkar.
+TEST TOKENLERİ
+Bu tokenlerin değeri yoktur. Her tıklama, cüzdanınızda onayladığınız bir işlemdir. Gas, testnet ETH ile ödenir.
+Robinhood Chain faucet’inden testnet ETH alın ↗
 {1} gün
 {1} · {2} bin
 {1} · {2} bin (bu bin step için en fazla)
@@ -1097,7 +1138,9 @@ taşıma için {1} dahil
 Canlı fiyatlar, {1} UTC’de yüklendi
 Kayıtlı fiyatlar, {1} UTC’ye kadar
 {1} gün sonra havuzlara konan
-{1} artık havuzlarda likidite.`,
+{1} artık havuzlarda likidite.
+{1} al
+{1} cüzdanınıza eklendi.`,
     vi: `// TRÌNH MÔ PHỎNG · GIÁ QUÁ KHỨ THẬT
 Thử với quá khứ
 Chọn một token cổ phiếu, hình dạng và khoảng giá, rồi xem vị thế đó sẽ ra sao với giá thật trên Robinhood Chain. Không cần ví, không cần tiền.
@@ -1207,6 +1250,9 @@ Giữ $NOIR không cho quyền gì đối với Vault cổ phiếu, và đốt t
 Mở pool thử $NOIR
 Xem trên testnet
 Giữ các token cổ phiếu do phí của pool $NOIR mang lại. Không trả cho ai; token chỉ rời đi sau 30 ngày chờ công khai.
+TOKEN THỬ
+Các token này không có giá trị. Mỗi lần bấm là một giao dịch bạn duyệt trong ví. Gas trả bằng ETH testnet.
+Nhận ETH testnet từ faucet của Robinhood Chain ↗
 {1} ngày
 {1} · {2} bin
 {1} · {2} bin (tối đa cho bin step này)
@@ -1220,7 +1266,9 @@ GIÁ {1}
 Giá trực tiếp, tải lúc {1} UTC
 Giá đã lưu, đến {1} UTC
 Đưa vào pool sau {1} ngày
-{1} giờ là thanh khoản trong pool.`
+{1} giờ là thanh khoản trong pool.
+Nhận {1}
+{1} đã vào ví của bạn.`
   };
   const en = EN.split('\n'), T = {}, P = RE.map((r, i) => [r, 's_p' + i]), L = {};
   en.forEach((s, i) => T['s_' + i] = s);

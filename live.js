@@ -313,17 +313,38 @@
     toast('Test wallet funded: 20 WETH + about $25K of every token (dev tokens, no value).');
   });
 
+  // testnet: anyone can mint the test tokens. One token per click, so the wallet never shows a pile of requests.
+  const GIVE = { tUSD: 1000, tNOIR: 100000 };
+  LIVE.getTest = sym => run('Sending test tokens', async () => {
+    const t = BY_SYM[sym], amount = GIVE[sym] || 5;
+    await (await new E.Contract(t.address, ABI.erc20, signer).faucet(user, n2raw(amount, t.decimals))).wait();
+    rerender();
+    toast(`${amount.toLocaleString('en-US')} ${sym} added to your wallet.`);
+  });
+  function testPanel() {
+    if (MODE !== 'testnet' || document.getElementById('tt')) return;
+    const el = document.createElement('div');
+    el.className = 'panel'; el.id = 'tt'; el.style.cssText = 'margin-top:16px;padding:16px';
+    el.innerHTML = `<div class="k" style="color:var(--ink)">TEST TOKENS</div><p class="small">These tokens have no value. Each click is one transaction that you approve in your wallet. Gas is paid in testnet ETH.</p>
+<p class="small"><a href="https://faucet.testnet.chain.robinhood.com" target="_blank" rel="noopener">Get testnet ETH from the Robinhood Chain faucet ↗</a></p>
+<div style="display:flex;flex-wrap:wrap;gap:8px">${cfg.tokens.filter(t => t.symbol !== 'ETH').map(t => `<button class="btn" data-t="${t.symbol}">Get ${(GIVE[t.symbol] || 5).toLocaleString('en-US')} ${t.symbol}</button>`).join('')}</div>`;
+    el.querySelectorAll('button').forEach(b => b.onclick = () => LIVE.getTest(b.dataset.t));
+    document.getElementById('view').appendChild(el);
+  }
+
   // ---------- UI glue
   const relabel = root => {
     const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
-    const rep = [[/At launch this reads your wallet's real positions; for now it shows the positions you simulated in this browser\./g, 'Read from the local chain for your test wallet. Fees stay inside the bins and are paid out when you withdraw.'], [/\(simulated\)/g, IS_LOCAL ? '(local chain)' : '(on-chain)'], [/SIMULATED/g, IS_LOCAL ? 'LOCAL CHAIN' : MODE.toUpperCase()], [/\bSimulated\b/g, 'On-chain'], [/\bsimulated\b/g, 'on-chain'], [/\bSim\b/g, 'Chain'], [/\bSIM\b/g, 'CHAIN'], [/sample seed \+ your adds/g, 'read from LBLens'], [/sample seed liquidity/g, 'in NOIRVE pools'], [/SAMPLE PRICE/g, 'PRICE'], [/ · sample/g, ' · on-chain']];
+    const rep = [[/At launch this reads your wallet's real positions; for now it shows the positions you simulated in this browser\./g, 'Read from the chain for your wallet. Fees stay inside the bins and are paid out when you withdraw.'], [/\(simulated\)/g, IS_LOCAL ? '(local chain)' : '(on-chain)'], [/SIMULATED/g, IS_LOCAL ? 'LOCAL CHAIN' : MODE.toUpperCase()], [/\bSimulated\b/g, 'On-chain'], [/\bsimulated\b/g, 'on-chain'], [/\bSim\b/g, 'Chain'], [/\bSIM\b/g, 'CHAIN'], [/sample seed \+ your adds/g, 'read from LBLens'], [/sample seed liquidity/g, 'in NOIRVE pools'], [/SAMPLE PRICE/g, 'PRICE'], [/ · sample/g, ' · on-chain']];
     for (let n; (n = w.nextNode());) { let s = n.nodeValue, o = s; for (const [a, b] of rep) s = s.replace(a, b); if (s !== o) n.nodeValue = s }
     root.querySelectorAll('button.btn.ghost').forEach(b => { if (b.textContent.trim() === 'Connect wallet') b.remove() });
     root.querySelectorAll('.note').forEach(e => { if (!e.dataset.live) { e.dataset.live = 1; e.innerHTML = `Live data from the NOIRVE contracts on ${IS_LOCAL ? 'your local test chain (anvil' : (cfg.chainName || 'chain') + ' (on-chain'}, chain id ${cfg.chainId}). Volume and fees count only swaps made in this tab. <a href="#" onclick="setNoirveMode('sim');return false">Back to the simulator</a>` } });
   };
 
   async function walletPanel() {
-    if (!document.querySelector('#view h1') || location.hash.indexOf('portfolio') < 0 || user === ZERO) return;
+    if (!document.querySelector('#view h1') || location.hash.indexOf('portfolio') < 0) return;
+    testPanel();
+    if (user === ZERO) return;
     const bals = await Promise.all(cfg.tokens.map(balance));
     if (location.hash.indexOf('portfolio') < 0) return;
     const rows = cfg.tokens.map((t, i) => [t, raw2n(bals[i], t.decimals)]).filter(([, b]) => b > 0);
@@ -340,6 +361,12 @@
     if (!IS_LOCAL) {
       cw.textContent = 'Connect wallet';
       cw.onclick = LIVE.connect;
+      if (MODE === 'testnet') {
+        const f = document.createElement('button');
+        f.className = 'pill'; f.textContent = 'Test tokens';
+        f.onclick = () => { location.hash = '#/portfolio'; setTimeout(() => { const t = document.getElementById('tt'); t && t.scrollIntoView({ behavior: 'smooth', block: 'center' }) }, 400) };
+        cw.parentNode.insertBefore(f, cw);
+      }
       b.innerHTML = MODE === 'testnet'
         ? `<b>ROBINHOOD CHAIN TESTNET · REAL CONTRACTS, TEST TOKENS.</b> Connect your own wallet; every transaction is shown in your wallet for you to approve. Testnet tokens have no value. <a href="#" onclick="setNoirveMode('sim');return false">Switch to simulator</a>`
         : `<b>MAINNET · UNAUDITED CONTRACTS.</b> NOIRVE's contracts have not been independently audited. Only use amounts you can afford to lose. Not financial advice. <a href="#" onclick="setNoirveMode('sim');return false">Switch to simulator</a>`;
